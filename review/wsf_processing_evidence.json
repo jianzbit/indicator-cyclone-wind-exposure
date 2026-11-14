@@ -1,0 +1,152 @@
+{
+  "audit_date": "2026-11-14",
+  "status": "processing_unconfirmed",
+  "country_reference": "retained_separately",
+  "country_to_building_transfer": "withdrawn_and_prohibited",
+  "building_hazard_results": null,
+  "building_exposure_update_performed": false,
+  "published_source_product": {
+    "name": "STORM IBTrACS present climate synthetic tropical cyclone tracks",
+    "doi": "10.4121/12706085.v4"
+  },
+  "numeric_comparator_product": {
+    "doi": "10.4121/12705164.v4",
+    "is_confirmed_wsf_input": false
+  },
+  "confirmed_display_labels": [
+    {
+      "description": "<18 m/s",
+      "label": "Very Low",
+      "value": 0
+    },
+    {
+      "description": "18-28 m/s",
+      "label": "Low",
+      "value": 1
+    },
+    {
+      "description": "29-37 m/s (Cat-1)",
+      "label": "Moderate",
+      "value": 2
+    },
+    {
+      "description": "38-43 m/s (Cat-2)",
+      "label": "High",
+      "value": 3
+    },
+    {
+      "description": "44-51 m/s (Cat-3)",
+      "label": "Very High",
+      "value": 4
+    },
+    {
+      "description": "52-61 m/s (Cat-4)",
+      "label": "Severe",
+      "value": 5
+    },
+    {
+      "description": ">62 m/s (Cat-5)",
+      "label": "Extreme",
+      "value": 6
+    }
+  ],
+  "continuous_numeric_bounds_confirmed": false,
+  "nodata_to_low_class_rule_confirmed": false,
+  "outside_domain_rule_confirmed": false,
+  "spatial_resampling_confirmed": false,
+  "exact_wind_input_identified": false,
+  "classification_raster_obtained": false,
+  "maintainer_inquiry_status": "draft_not_sent",
+  "sources": [
+    {
+      "url": "https://worldsettlementfootprint.com/",
+      "snapshot_local": "data/investigation/wsf_root.html",
+      "sha256": "e8138c4174bb825088695a62568cc91ea8a0f1cdeb54104d7239ad6167d3da8d",
+      "snapshot_file_time_utc": "2026-11-14T18:20:22.166579+00:00",
+      "scope": "Homepage source link points to the STORM tracks product."
+    },
+    {
+      "url": "https://data.4tu.nl/v2/articles/01b2ebc7-7903-42ef-b46b-f43b9175dbf4/versions/4",
+      "snapshot_local": "data/investigation/wsf_linked_4tu_dataset.json",
+      "sha256": "1a8ed1c077d7c26f44fe14ebc133b5d07eb1d2fe354b8e1588669cb47267b7e3",
+      "snapshot_file_time_utc": "2026-11-14T18:21:48.408834+00:00",
+      "scope": "Linked product title/DOI/version/files confirm tracks v4, not a specific derived wind raster."
+    },
+    {
+      "url": "https://worldsettlementfootprint.com/api/statistics/hazard_metadata?category=cyclone",
+      "snapshot_local": "data/investigation/wsf_cyclone_metadata.json",
+      "sha256": "674287635610e89c5384adc951c0ed00c8619b15747658ddd34785f5a86938a8",
+      "snapshot_file_time_utc": "2026-11-14T18:23:49.656266+00:00",
+      "scope": "Seven display labels; no continuous numeric bounds or raster preprocessing specification."
+    },
+    {
+      "url": "https://worldsettlementfootprint.com/_next/static/chunks/app/(map)/map/page-4fe352a495a8c014.js",
+      "snapshot_local": "data/investigation/wsf_deployed_map.js",
+      "sha256": "794087dbd5c279d08f732520a7b88188003d51d84f5f282878dc9562bc6cc2ca",
+      "snapshot_file_time_utc": "2026-11-14T18:21:30.631917+00:00",
+      "scope": "Reviewed eM chart transform maps existing levels and areas; preserves nulls and computes country ratios."
+    },
+    {
+      "url": "https://worldsettlementfootprint.com/api-access",
+      "snapshot_local": "data/investigation/api_page.html",
+      "sha256": "c2923ee09d95bf3e1dd8a2a46c09c16d51fcbe41aeea88529e8fe4d809d631b3",
+      "snapshot_file_time_utc": "2026-11-14T18:20:22.281366+00:00",
+      "scope": "Public API schema describes aggregation/statistics, not preprocessing."
+    },
+    {
+      "url": "https://worldsettlementfootprint.com/api/menu",
+      "snapshot_local": "data/investigation/wsf_public_layer_menu.json",
+      "sha256": "bc9ba84bb3ab58de7973b135915159cd8dec3d4db945d4ff7a60a95ec27ca64c",
+      "snapshot_file_time_utc": "2026-11-14T18:23:50.651254+00:00",
+      "scope": "Inspected menu publishes WSF Tracker only."
+    },
+    {
+      "url": "https://github.com/mindearth/opendata/blob/8873a3bba4b07a0772502e0fe9e44251fdbe6430/collections/wsf/collection.json",
+      "snapshot_local": "data/investigation/wsf_opendata_collection.json",
+      "sha256": "7d80460d2008ea9a09e5521da2e4f73a105f27a32afaec5cf07f76d240da585a",
+      "snapshot_file_time_utc": "2026-11-14T18:21:29.547043+00:00",
+      "scope": "Published collection describes the wsf_tracker variable only."
+    },
+    {
+      "url": "https://github.com/mindearth/opendata/blob/8873a3bba4b07a0772502e0fe9e44251fdbe6430/catalog.json",
+      "snapshot_local": "data/investigation/wsf_catalog.json",
+      "sha256": "37b86625be8d8e66ae09e9e16d8439b13ebd8683951f3ffbda12f9161a71ba65",
+      "snapshot_file_time_utc": "2026-11-14T18:21:29.709256+00:00",
+      "scope": "Published catalogue contains Italy aerial and WSF collections."
+    },
+    {
+      "url": "https://zenodo.org/records/20424537",
+      "snapshot_local": "data/investigation/zenodo_wsf.json",
+      "sha256": "1d5d1975522ee59ce554fbc89620c1ea17c3914f64b20ed380df509ec6522c6b",
+      "snapshot_file_time_utc": "2026-11-14T18:19:48.310961+00:00",
+      "scope": "Official WSF Tracker record, with README and source references."
+    },
+    {
+      "url": "https://lps25.esa.int/lps25-presentations/presentations/956/_956.pdf",
+      "snapshot_local": "data/investigation/esa_wsf_presentation.pdf",
+      "sha256": "009dd0bd93560a378d17d08778fab07832aff7767fd77e7b93c5fa93d6679b91",
+      "snapshot_file_time_utc": "2026-11-14T18:24:33.198812+00:00",
+      "scope": "Read-only supporting search scope: 43 pages reviewed; no cyclone preprocessing specification recovered."
+    },
+    {
+      "url": "https://worldsettlementfootprint.com/raster-download",
+      "snapshot_local": "data/investigation/wsf_download.html",
+      "sha256": "ea87e2105fe14d825771fc59c4b7f06baf172de518a20b01d636aab79b9ef706",
+      "snapshot_file_time_utc": "2026-11-14T18:21:30.339874+00:00",
+      "scope": "Official source of scientific/data-access contact addresses."
+    }
+  ],
+  "reviewed_official_public_repositories": [
+    "mindearth/mobilkit",
+    "mindearth/terrazarr",
+    "mindearth/zarr-viewer",
+    "mindearth/opendata"
+  ],
+  "code_search": {
+    "query": "\"hazard_builtup_area\"",
+    "indexed_results": 0,
+    "limitation": "bounded public/indexed search, not proof of universal absence"
+  },
+  "raw_diagnostic_provenance_commit": "1b98d5f913bc799b44e789022b75bbabf42c0871",
+  "new_tests": "7 passed"
+}

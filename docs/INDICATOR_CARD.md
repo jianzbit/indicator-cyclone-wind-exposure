@@ -8,7 +8,7 @@ Forge prospective lead: `pi-d9b8a908d0092d2322668768365e45bee7ac5d7934acf79c4f37
 
 Screen mapped building stock against tropical cyclone wind return levels and ordinal hazard classes. Initial reporting unit: the selected Singapore land boundary. Atomic units: unique Overture building polygons and representative points; wind support remains the native grid. Users are building-stock analysts considering where further hazard and vulnerability assessment is needed. No stakeholder sign-off or commissioning approval is asserted.
 
-Two outputs have different evidence bases: (a) source-wind coverage and threshold exposure where numeric return levels exist; (b) observed WSF country class totals and a clearly labelled, conditional transfer of its uniform class to Overture. The latter is a proposal for review, not a building-level raster observation.
+Current outputs comprise a frozen numeric-comparator coverage diagnostic and an independent WSF country-statistic reference. No country-to-building transfer is permitted. Building exposure remains uncomputed until the actual WSF spatial hazard product and processing rules are confirmed.
 
 ## 2. Data and support
 
@@ -24,7 +24,7 @@ WSF public statistics and hazard metadata were retrieved on 2026-11-14 and check
 
 Original STORM files do not contain Singapore. All selected Singapore cells in the global derivative have a zero value masked as NoData. Numeric wind coverage is 0% for points and exact footprint area, at all three return periods. Wind statistics and valid-denominator exposure shares remain null.
 
-WSF `level=0` is a valid **ordinal Very Low class**, not a missing numeric value. Its API assigns 100% of Singapore built-up area to this class. These actual records are retained separately. An optional transfer to Overture is labelled `inferred_from_country_aggregate`; it assigns no numeric wind. The WSF preprocessing rule has not been recovered. No generic NoData-to-VeryLow replacement is applied to other regions or masks.
+WSF `level=0` is a valid **ordinal Very Low class**, not a missing numeric value. Its API assigns 100% of Singapore built-up area to this class. These actual records are retained separately. The earlier optional transfer to Overture is withdrawn. No building class or share is generated. The WSF preprocessing rule has not been recovered. No generic NoData-to-VeryLow replacement is applied to other regions or masks.
 
 ## 4. Dependence and coherence
 
@@ -44,20 +44,24 @@ Numeric point exposure at threshold v is the count of valid point-assigned winds
 
 Exact area exposure intersects native wind cells with selected boundary-clipped footprints, then sums projected positive overlap areas. Shared cell edges contribute zero area. Valid-area exposure divides by valid-covered footprint area; separate unknown-area bounds remain visible. Native observations are not split into finer wind estimates.
 
-The reference-transfer scenario applies WSF's uniform country class to the 232,804 selected buildings and their 104,832,466.085 m² clipped footprints. Counts and shares are conditional on that transfer assumption; zero in higher classes is not a measured absence of wind hazard.
+No reference-transfer scenario is active. The 232,804 selected buildings and their 104,832,466.085 m² clipped footprints are an inventory frame, with no WSF-derived building hazard classes or class shares.
 
 ## 8. Checks and uncertainty
 
 Actual checks include input hashes; ID uniqueness; geometry validity; complete STAC bbox partition selection; source original extent; point versus centroid sampling; exact area overlap; a separate rasterio sampler for every selected point; and positive source-pixel controls in Manila. Those control pixels are engineering checks, not a second country pilot or wind-model validation.
 
-All Singapore point, centroid and area methods find the same missing numeric support. WSF baseline observations consistently put all dated Singapore built-up totals in class zero. Synthetic fixtures verify masked versus valid zeros, unknown denominators, out-of-bounds/nonfinite/negative inputs, thresholds, edge-only touches, conflicting identities and contradictory country-reference records.
+All Singapore point, centroid and area methods find the same missing numeric support. WSF baseline observations consistently put all dated Singapore built-up totals in class zero. Synthetic fixtures verify masked versus valid zeros, unknown denominators, out-of-bounds/nonfinite/negative inputs, thresholds, edge-only touches, conflicting identities, contradictory country-reference records, and a no-country-transfer regression.
 
-Spatial holdout is inapplicable: no model is fitted here. Boundary/aggregation sensitivity and threshold accuracy cannot be scientifically assessed with an all-missing numeric local field. Overture completeness, the historical boundary, WSF classification preprocessing and aggregate-to-building transfer require review. No probability distribution is available for these errors; deterministic bounds and scenario differences are not confidence intervals.
+Spatial holdout is inapplicable: no model is fitted here. Boundary/aggregation sensitivity and threshold accuracy cannot be scientifically assessed with an all-missing numeric local field. Overture completeness, the historical boundary, WSF classification preprocessing and exact input identity require confirmation. No probability distribution is available for these errors; deterministic bounds and scenario differences are not confidence intervals.
 
 ## 9. Presentation and supported use
 
-Show the observed WSF country classification alongside numeric wind availability and label the Overture transfer as conditional. The cumulative built-up chart on the WSF site describes change in built-up area within a fixed hazard class, not a measured change in cyclone wind. Current outputs are private research diagnostics. Scientific validation and publication approval are not asserted.
+Show WSF country statistics separately from the unclassified building inventory. No transfer to Overture is performed. The cumulative built-up chart on the WSF site describes change in built-up area within a fixed hazard class, not a measured change in cyclone wind. Current outputs are private research diagnostics. Scientific validation and publication approval are not asserted.
 
 ## 10. Other indicators and next decisions
 
-This is a new candidate cyclone-wind indicator, complementary to wildfire, flood, heat and landslide exposure work. It does not replace those indicators or measure cyclone rainfall, storm surge, structural vulnerability or economic damage. WSF is a same-lineage comparison. Review should obtain its preprocessing or classified hazard raster, evaluate the class-transfer assumption, and use an in-domain positive pilot if numeric wind exposure is required. Wider rollout and BIT integration await a later decision.
+This is a new candidate cyclone-wind indicator, complementary to wildfire, flood, heat and landslide exposure work. It does not replace those indicators or measure cyclone rainfall, storm surge, structural vulnerability or economic damage. WSF is a same-lineage comparison. Review should obtain its preprocessing or classified hazard raster, confirm the exact input product, missing-value and continuous-class rules before building exposure, and use an in-domain positive pilot if numeric wind diagnostics are required. Wider rollout and BIT integration await a later decision.
+
+## Source-identity correction, 14 November 2026
+
+The WSF homepage cites STORM synthetic tracks v4 (10.4121/12706085.v4). The fixed-return-period wind product used in the numeric comparator (10.4121/12705164.v4) is a separate product and is not established as WSF's exact input. The original comparator provenance remains tied to commit 1b98d5f913bc799b44e789022b75bbabf42c0871; no new building-exposure run is made. See the processing audit and evidence ledger. The country-to-building scenario has been withdrawn at the user's request.

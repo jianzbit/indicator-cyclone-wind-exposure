@@ -9,5 +9,13 @@
   "consultation_error": "Repository is not in Forge's tracked repository registry",
   "challenge_issued": false,
   "forge_code_approval": false,
-  "bit_integration": "deferred_pending_review_and_future_tracked_repository_consultation"
+  "bit_integration": "deferred_pending_review_and_future_tracked_repository_consultation",
+  "latest_investigation": {
+    "session_id": "e3ef6335-74d5-4e54-bd28-b53480502dc2",
+    "evidence_id": "45116f59-12f9-432b-9681-8fa334d33de4",
+    "artifact_id": "da0b7e17-f7d2-41e4-a503-4dff13509773",
+    "status": "processing_unconfirmed_country_transfer_withdrawn",
+    "building_exposure_update_performed": false,
+    "maintainer_inquiry": "draft_unsent"
+  }
 }

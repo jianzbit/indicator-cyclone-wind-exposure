@@ -1,5 +1,6 @@
 """Scientific accounting checks using independently specified small fixtures."""
 import sys
+import json
 from pathlib import Path
 
 import numpy as np
@@ -11,7 +12,7 @@ import shapely
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from run_singapore import area_overlap, inventory, sample_points, summarize
-from compare_wsf import check_reference
+from compare_wsf import check_reference, compare
 
 
 def raster(values, nodata=None):
@@ -93,3 +94,38 @@ def test_wsf_reference_requires_actual_uniform_matching_country_and_scenario():
                    {"admin_code": "MYS"}, {"scenario": "rpc85-2050"}]:
         with pytest.raises(ValueError):
             check_reference([{**row, **change}], 100)
+
+
+def test_country_reference_never_generates_building_classes(tmp_path):
+    """Even a uniform country total cannot provide a building classification."""
+    from acquire_inputs import digest
+    raw, results = tmp_path / "data/raw", tmp_path / "results"
+    (raw / "original_4tu").mkdir(parents=True)
+    results.mkdir()
+    (tmp_path / "config").mkdir()
+    rows = [{"admin_code": "SGP", "category": "cyclone", "scenario": "2020", "return_period": "100y",
+             "start_date": "2025-07-01", "end_date": "2025-12-31", "level": 0,
+             "total_builtup_area": 200.0, "hazard_builtup_area": 200.0}]
+    metadata = [{"name": "cyclone", "children": [{"name": "100y", "children": [
+        {"name": "2020", "levels": [{"description": "<18 m/s", "label": "Very Low", "value": 0}]}]}]}]
+    (raw / "wsf_sgp_cyclone_statistics.json").write_text(json.dumps(rows))
+    (raw / "wsf_hazard_metadata.json").write_text(json.dumps(metadata))
+    memory, dataset = raster([[30]])
+    with memory, dataset:
+        dataset.close()
+        path = raw / "original_4tu/STORM_FIXED_RETURN_PERIODS_WP_100_YR_RP.tif"
+        path.write_bytes(memory.read())
+    inputs = {n: {"url": "https://example.test/" + n, "sha256": digest(raw / n)}
+              for n in ["wsf_sgp_cyclone_statistics.json", "wsf_hazard_metadata.json"]}
+    lock = {"static_inputs": inputs, "return_periods": [100], "query_bbox": [103.6, 1.2, 104.1, 1.5],
+            "original_storm": {"members_sha256": {path.name: digest(path)}}}
+    (tmp_path / "config/singapore.json").write_text(json.dumps(lock))
+    (results / "singapore_results.json").write_text(json.dumps({"mapped_buildings": 999,
+        "return_periods": {"100": {"valid_wind_buildings": 0}}}))
+    # Deliberately supply no building file or derived-data directory.
+    output = compare(tmp_path)
+    assert output["return_periods"]["100"]["observed_wsf_reference"]["percent_of_wsf_builtup"] == 100
+    assert output["overture_class_transfer_performed"] is False
+    assert output["building_hazard_results"] is None
+    assert "conditional_transfer_to_overture" not in json.dumps(output)
+    assert not (tmp_path / "data/derived").exists()

@@ -96,9 +96,11 @@
     }
   },
   "wsf_reference_policy": {
-    "observed_country_class": "Singapore built-up area, baseline 2020, class 0 Very Low at RP10/RP100/RP1000",
-    "optional_overture_transfer": "Explicit inferred scenario applying uniform country built-up class to selected Overture buildings; not a recovered numeric wind field.",
+    "observed_country_class": "Reference statistic only; applies to WSF built-up area, not Overture buildings.",
+    "overture_transfer": "prohibited; previous conditional transfer withdrawn at user request",
     "wsf_preprocessing_reproduced": false,
-    "uncovered_cells_elsewhere": "Remain unknown; no global NoData-to-VeryLow substitution."
+    "exact_wsf_wind_product_confirmed": false,
+    "building_exposure_update": "await confirmed spatial hazard data and documented processing",
+    "uncovered_cells": "Preserve source masks; no generic NoData-to-VeryLow substitution."
   }
 }

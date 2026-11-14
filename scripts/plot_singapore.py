@@ -52,8 +52,8 @@ def plot():
         bars.text(50, y, "100% Very Low", ha="center", va="center", color="#253845", weight="bold")
     fig.suptitle("Singapore cyclone pilot: wind coverage and WSF class", x=0.055, ha="left", fontsize=18, weight="bold")
     fig.text(0.055, 0.045, f"{result['mapped_buildings']:,} mapped buildings · Overture 2026-10-21.0 · selected 2016 land boundary\n"
-             "WSF reports Very Low for all built-up area. Transferring that class to these buildings is a conditional scenario.\n"
-             "Original STORM wind rasters exclude this latitude; numeric wind values remain unavailable. Preprocessing equivalence is unverified.",
+             "Left: building inventory only, with no hazard classes assigned. Right: WSF country built-up statistic only.\n"
+             "WSF preprocessing and exact wind-product identity remain unconfirmed. No country-to-building class transfer is performed.",
              fontsize=9, color="#49575d")
     fig.subplots_adjust(left=0.065, right=0.975, bottom=0.25, top=0.83, wspace=0.32)
     fig.savefig(ROOT / "results/singapore_coverage.png", dpi=170, facecolor=fig.get_facecolor())

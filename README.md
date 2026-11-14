@@ -1,28 +1,28 @@
 # Tropical cyclone wind exposure of mapped buildings
 
-This new indicator is an exploratory Singapore pilot in the **private, personal** repository [jianzbit/indicator-cyclone-wind-exposure](https://github.com/jianzbit/indicator-cyclone-wind-exposure). Forge lead `pi-d9b8a908d0092d2322668768365e45bee7ac5d7934acf79c4f37482db8be233e` remains **needs_review**. No BIT repository was created, populated or merged by this work.
+This new indicator remains a **needs-review research candidate** in the personal **private** repository [jianzbit/indicator-cyclone-wind-exposure](https://github.com/jianzbit/indicator-cyclone-wind-exposure). No BIT repository has been created, populated or merged by this work.
 
-## Singapore result and the WSF comparison
+## Current Singapore status
 
-The selected 2016 land boundary contains **232,804 unique mapped Overture building features** from release **2026-10-21.0**. This is a mapped-inventory denominator with a historical boundary; it is not a census of all present-day physical buildings.
+**Building hazard classifications are not computed.** The previous country-to-building class-transfer scenario has been withdrawn at the user's request. Its code and current aggregate outputs have been removed; local per-building scenario assignments are archived outside the active output directory.
 
-| Result | RP10 | RP100 | RP1000 |
-| --- | ---: | ---: | ---: |
-| WSF's actual Singapore built-up classification | 100% Very Low | 100% Very Low | 100% Very Low |
-| WSF class code and label | 0, <18 m/s | 0, <18 m/s | 0, <18 m/s |
-| Buildings assigned Very Low **if the country class is transferred to the Overture inventory** | 232,804 | 232,804 | 232,804 |
-| Buildings with an available numeric STORM return-level wind | 0 | 0 | 0 |
-| Numeric building wind estimate | unavailable | unavailable | unavailable |
+The selected 2016 land boundary contains 232,804 mapped Overture building features from release 2026-10-21.0. This remains an inventory count, not a count of buildings in a cyclone hazard class.
 
-The public [WSF Singapore statistics](https://worldsettlementfootprint.com/api/statistics/adm0?ids=SGP&category=Cyclone) contain real class-zero observations. The latest dated baseline records, covering July–December 2025, place **200.320527594 km² of 200.320527594 km² built-up area** in Very Low at all three return periods. All 20 dated semesters checked per return period have the same uniform class. The [official classification metadata](https://worldsettlementfootprint.com/api/statistics/hazard_metadata) define `level=0` as `Very Low`, `<18 m/s`.
+| Separate evidence | Current result |
+| --- | --- |
+| WSF's own Singapore built-up-area statistic | 100% Very Low (<18 m/s), baseline 2020, RP10/100/1000 |
+| Building hazard classes or class shares from that country statistic | Not generated |
+| Previously selected STORM wind comparator | No valid numeric wind in the selected Singapore frame |
+| Identity of that comparator as WSF's exact input | Unconfirmed |
+| WSF's actual preprocessing and continuous numeric class boundaries | Unconfirmed |
 
-The original Western Pacific STORM files start at **4.95°N** at the raster edge. Singapore is south of that extent. The globally mosaicked derivative sets `NoDataValue=0`; every selected Singapore point and footprint has that mask. **A masked numeric zero in the derivative and WSF's valid ordinal class zero have different meanings.** The original raster extent was checked directly, so the numeric coverage gap is not merely a mosaic-read error.
+A new source check found that the website links [STORM synthetic cyclone tracks v4](https://doi.org/10.4121/12706085.v4). The previously selected [fixed-return-period wind product](https://doi.org/10.4121/12705164.v4) is a separate product. This establishes source lineage but does not identify WSF's exact wind raster. The tracker-only public download, metadata labels and country statistics do not disclose its treatment of outside-domain cells, NoData, resampling or numeric boundary inclusivity.
 
-The first wind-only diagnostic omitted the WSF classification. The comparison now records both. WSF's classification is observable; its preprocessing outside the original basin extent has not been recovered. A uniform country class can be transferred to Overture as an **explicit inferred scenario**. It is not an independently observed building hazard class, a recovered numeric wind or a validated reproduction of WSF preprocessing. Missing cells elsewhere remain unknown.
+See the [processing investigation](review/WSF_PROCESSING_AUDIT.md), [machine-readable evidence ledger](review/wsf_processing_evidence.json) and [Singapore status report](results/SINGAPORE_PILOT.md). Building exposure will be updated only after the spatial hazard input and applicable processing rules are confirmed. Country totals cannot supply building-level classes.
 
-![Singapore mapped inventory and WSF classification](results/singapore_coverage.png)
+![Inventory and separate WSF country reference](results/singapore_coverage.png)
 
-## Reproduce
+## Reproduce the available diagnostics
 
 Use Python 3.12 and the frozen dependencies:
 
@@ -30,23 +30,19 @@ Use Python 3.12 and the frozen dependencies:
 uv venv --python 3.12
 uv pip install --python .venv/bin/python -r requirements.txt
 .venv/bin/python scripts/acquire_inputs.py
-.venv/bin/python scripts/run_singapore.py
 .venv/bin/python scripts/compare_wsf.py
 .venv/bin/python scripts/plot_singapore.py
 .venv/bin/python -m pytest -q
 ```
 
-Acquisition uses HTTP ranges to extract only the needed archive members and checks their SHA-256 identities. It verifies all Overture STAC partitions intersecting the study bounding box, then extracts building records. Source bytes, selected logical records and dependency versions are pinned. A changed live WSF endpoint causes an identity error; retained local input snapshots support replay. Re-extraction of identical logical building records may change Parquet byte encodings, so the analysis verifies a canonical logical digest as well.
+`compare_wsf.py` writes country-reference statistics only. It does not read building-level assignment data or create building classes. A regression test supplies a uniform country class and no building input, and checks that no building results or assignments are generated.
 
-The already-acquired pilot runs offline from `run_singapore.py` onwards. Raw inputs and per-building assignments stay under ignored `data/`. The repository contains code, aggregate results and provenance. Public Overture release retention can limit future reacquisition.
+The older numeric-comparator coverage diagnostic is retained unchanged at [singapore_results.json](results/singapore_results.json), with its original [run provenance](results/run_provenance.json) and input configuration in commit `1b98d5f913bc799b44e789022b75bbabf42c0871`. It was not rerun or promoted into a WSF reproduction during this investigation. `run_singapore.py` can replay that comparator diagnostic offline from retained inputs; it does not establish WSF input equivalence.
 
-## Outputs and review
+Acquisition pins input hashes, Overture STAC partition selection and a logical building digest. Public release retention and changed API responses can limit future reacquisition; retained local snapshots support replay. Raw inputs and per-building numeric-comparator samples stay under ignored `data/`. The repository contains aggregate results, code and methods.
 
-- [WSF comparison and conditional building-class scenario](results/wsf_reference_comparison.json).
-- [Strict source-wind and exact footprint coverage diagnostic](results/singapore_results.json).
-- [Ten-step method card](docs/INDICATOR_CARD.md), [pilot report](results/SINGAPORE_PILOT.md) and [review questions](review/REVIEW.md).
-- [Source manifest](source_manifest.json), [input lock](config/singapore.json) and [run provenance](results/run_provenance.json).
+## Review and provenance
 
-Review must resolve WSF preprocessing and the validity of transferring its built-up-area class to the selected building inventory before treating the conditional result as an adopted indicator. This pilot establishes source access, computational accounting and an observed platform comparison. It does not establish building damage, economic loss, wind-model accuracy, all-hazard cyclone risk or global applicability. All later BIT integration remains a separate reviewed action.
+Forge lead `pi-d9b8a908d0092d2322668768365e45bee7ac5d7934acf79c4f37482db8be233e` remains needs_review. [Review questions](review/REVIEW.md) identify the missing processing evidence. A [maintainer inquiry draft](review/WSF_MAINTAINER_INQUIRY.txt) is prepared and has not been sent.
 
-Forge's code consultation currently accepts registered repositories only; this new personal repository is untracked. No code-approval challenge was issued. The candidate, work session, source evidence and result artifact are recorded in Forge. See [the provenance scope](review/REVIEW.md#forge-code-provenance-scope) before later integration.
+The personal repository is outside Forge's tracked repository registry, so Forge has issued no code-approval challenge. Source evidence and work records remain linked in Forge. Later BIT integration requires its applicable consultation and review. No scientific validation, global run, damage/loss estimate or publication approval is asserted.

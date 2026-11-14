@@ -1,5 +1,5 @@
 {
-  "tests": "6 passed",
+  "tests": "7 passed",
   "command": ".venv/bin/python -m pytest -q",
   "raw_point_coverage_percent": {
     "10": 0.0,
@@ -8,5 +8,8 @@
   },
   "independent_sampler_all_buildings_match": true,
   "observed_wsf_reference_very_low_percent": 100.0,
-  "country_class_transfer_scientific_validation": "not_established"
+  "country_to_building_transfer": "withdrawn_prohibited",
+  "no_country_transfer_regression": "passed",
+  "raw_diagnostic_source_commit": "1b98d5f913bc799b44e789022b75bbabf42c0871",
+  "new_building_exposure_run": false
 }

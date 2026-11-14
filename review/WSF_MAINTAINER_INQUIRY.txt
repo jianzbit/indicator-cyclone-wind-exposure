@@ -1,0 +1,23 @@
+DRAFT - NOT SENT
+To: Mattia Marconcini <mattia.marconcini@mindearth.ch>
+Cc: Federico Oldani <federico.oldani@mindearth.ch>
+Subject: WSF cyclone preprocessing, class boundaries and Singapore coverage
+
+Dear Mattia and Federico,
+
+We are checking WSF cyclone classifications before a Singapore building-exposure pilot. The baseline country API reports all Singapore built-up area in level 0, Very Low (<18 m/s), at the 10-, 100- and 1000-year return periods.
+
+The homepage links STORM synthetic tracks v4 (10.4121/12706085.v4). The separate fixed-return-period wind rasters (10.4121/12705164.v4) have a Western Pacific southern edge at 4.95 N; their global GeoTIFF derivative (10.5281/zenodo.10931452) marks Singapore as NoData. We therefore have not assumed that these are your exact wind inputs or that missing values imply Very Low.
+
+Could you please identify:
+1. The exact source wind product/version or the code used to derive wind fields from tracks.
+2. Continuous class thresholds, rounding/inclusivity and wind averaging period.
+3. Treatment of outside-basin cells, NoData, and cells below the model's event reporting threshold; specifically why Singapore receives class 0.
+4. Reprojection/resampling, the grid used for classification, and settlement-area aggregation.
+5. A reproducible processing script, methods note, or accessible classified cyclone raster with its mask semantics.
+
+Public references:
+https://worldsettlementfootprint.com/api/statistics/adm0?ids=SGP&category=Cyclone
+https://worldsettlementfootprint.com/api/statistics/hazard_metadata?category=cyclone
+
+We are retaining the WSF country statistic separately and have not applied it to individual buildings. Thank you for any method documentation you can share.

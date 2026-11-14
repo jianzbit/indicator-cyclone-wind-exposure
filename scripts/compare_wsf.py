@@ -1,17 +1,10 @@
-"""Compare source wind coverage with WSF's observed Singapore class totals.
-
-The optional transfer of a country-wide WSF class to Overture is an explicit
-inference scenario. It neither recovers a missing wind value nor proves WSF's
-unpublished raster preprocessing.
-"""
+"""Report WSF country statistics without assigning country classes to buildings."""
 from __future__ import annotations
 
 import json
 from pathlib import Path
 
 import numpy as np
-import pyarrow as pa
-import pyarrow.parquet as pq
 import rasterio
 
 from acquire_inputs import ROOT, digest
@@ -51,21 +44,18 @@ def compare(root=ROOT):
     rows = json.loads((raw / "wsf_sgp_cyclone_statistics.json").read_text())
     metadata = next(r for r in json.loads((raw / "wsf_hazard_metadata.json").read_text()) if r["name"] == "cyclone")
     strict = json.loads((output / "singapore_results.json").read_text())
-    table = pq.read_table(root / "data/derived/singapore_assignments.parquet")
-    latitude = table["latitude"].to_numpy()
-    if not np.all((latitude > 0) & (latitude < 4.95)):
-        raise ValueError("The explicit Singapore equatorial scenario does not cover this inventory")
-    result = {"country": "SGP", "status": "comparison_and_conditional_transfer_pending_review",
+    result = {"country": "SGP", "status": "country_reference_only_processing_unconfirmed",
               "scientific_validation": "not_established", "review_required": True,
-              "mapped_overture_buildings": table.num_rows,
+              "mapped_overture_buildings": strict["mapped_buildings"],
               "wsf_country_statistics_are_observed": True,
-              "overture_class_transfer_is_inferred": True,
+              "overture_class_transfer_performed": False,
+              "building_hazard_results": None,
+              "wsf_exact_wind_product_confirmed": False,
               "wsf_raster_preprocessing_reproduced": False,
               "numeric_local_wind_recovered": False,
               "source_urls": {name: lock["static_inputs"][name]["url"] for name in
                               ["wsf_sgp_cyclone_statistics.json", "wsf_hazard_metadata.json"]},
               "return_periods": {}}
-    assignment = {"id": table["id"], "classification_basis": ["country_reference_transfer_scenario"] * table.num_rows}
     for rp in lock["return_periods"]:
         reference = check_reference(rows, rp)
         level = next(x for x in next(x for x in metadata["children"] if x["name"] == f"{rp}y")["children"]
@@ -76,35 +66,21 @@ def compare(root=ROOT):
         if digest(original) != lock["original_storm"]["members_sha256"][original.name]:
             raise ValueError("Original STORM raster changed")
         with rasterio.open(original) as dataset:
-            if not np.all(latitude < dataset.bounds.bottom):
-                raise ValueError("Some selected buildings fall inside the original WP latitude extent")
             original_info = {"bounds": list(dataset.bounds), "nodata": dataset.nodata,
-                             "sha256": digest(original), "all_selected_points_south_of_raster": True}
-        n = table.num_rows
-        area = strict["return_periods"][str(rp)]["footprint_overlay"]["boundary_clipped_footprint_m2"]
+                             "sha256": digest(original),
+                             "study_bbox_south_of_comparator_raster": lock["query_bbox"][3] < dataset.bounds.bottom,
+                             "identity_is_confirmed_wsf_input": False}
         result["return_periods"][str(rp)] = {
             "observed_wsf_reference": reference, "original_storm_extent_check": original_info,
             "strict_storm_valid_wind_buildings": strict["return_periods"][str(rp)]["valid_wind_buildings"],
-            "strict_storm_numeric_wind_ms": None,
-            "conditional_transfer_to_overture": {
-                "assumption": "Apply WSF's uniform Singapore built-up class to the selected Singapore Overture inventory.",
-                "evidence_status": "inferred_from_country_aggregate; not_building_level_raster_observation",
-                "very_low_buildings": n, "very_low_share_percent": 100.0,
-                "low_or_higher_buildings": 0, "low_or_higher_share_percent": 0.0,
-                "very_low_boundary_clipped_footprint_m2": area,
-                "very_low_footprint_share_percent": 100.0,
-                "numeric_wind_speed_ms": None,
-                "limitation": "WSF built-up area and Overture buildings are different populations. WSF preprocessing has not been recovered. This scenario is not a direct wind measurement or a validated building hazard map."
-            }}
-        assignment[f"rp{rp}_scenario_level"] = np.zeros(n, dtype=np.int8)
+            "strict_storm_numeric_wind_ms": None}
     result["interpretation"] = (
-        "WSF has an actual country-wide Very Low classification for Singapore. Our raw STORM wind-coverage "
-        "diagnostic cannot negate that classification. The WSF-consistent building scenario is available "
-        "with explicit aggregate-to-building transfer uncertainty; original numeric wind remains unavailable.")
+        "WSF reports a Very Low class for its Singapore built-up area. This country statistic is retained "
+        "as a separate reference and assigns no hazard class, share or area to Overture buildings. "
+        "The selected numeric wind comparator is not established as WSF's exact input. "
+        "Building exposure awaits confirmed processing rules and spatial hazard inputs.")
     save_json(output / "wsf_reference_comparison.json", result)
-    pq.write_table(pa.table(assignment), root / "data/derived/wsf_reference_scenario_assignments.parquet", compression="zstd")
-    print(f"WSF reference: 100% Very Low at RP10/RP100/RP1000. "
-          f"Conditional Overture transfer: {table.num_rows:,} buildings. Numeric wind remains null.")
+    print("WSF country reference retained. No building hazard classes or exposure shares generated.")
     return result
 
 
