@@ -22,7 +22,7 @@ See the [processing investigation](review/WSF_PROCESSING_AUDIT.md), [machine-rea
 
 The continued public-source audit checked nine publicly listed WSF layer-table versions and the current cyclone statistics file's schema. Those expose precomputed class areas, with no wind-input object or mask/classification specification. Both baseline and RCP8.5 2050 country observations remain separate from buildings. The user requested public-source research only; no external inquiry is being sent.
 
-The user's three candidate links are compared in [Cyclone data options](review/CYCLONE_DATA_OPTIONS.md). HDX GAR15 has nonzero Singapore raster samples, at approximately 30 km support, and uses a different gust convention from STORM. Zenodo is the existing masked-zero comparator; Climate Data Factory describes an assembly of the same STORM inputs. No alternative source has been adopted as a WSF reproduction or assigned to buildings.
+The user's candidate links are compared in [Cyclone data options](review/CYCLONE_DATA_OPTIONS.md). HDX GAR15 has nonzero Singapore raster samples, at approximately 30 km support, and uses a different gust convention from STORM. Zenodo is the existing masked-zero comparator; Climate Data Factory describes an assembly of the same STORM inputs. EnergyData references the GAR15 model family, but its tested GeoNode links currently return unrelated HTML, with no raster acquired; its catalogue licence also differs from HDX's terms. No alternative source has been adopted as a WSF reproduction or assigned to buildings.
 
 ![Inventory and separate WSF country reference](results/singapore_coverage.png)
 

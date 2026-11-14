@@ -1,0 +1,50 @@
+{
+  "checked_at_utc": "2026-11-14T23:22:38.203357+00:00",
+  "catalogue": "https://energydata.info/dataset/global-cyclone-hazard",
+  "user_selected_resource_id": "f6c2359a-8c28-4fdd-96f0-c1c5325f1ec6",
+  "selected_resource_return_period_years": 50,
+  "source_model": "GAR15 / CAPRA; same model family as the earlier HDX candidate, not STORM",
+  "exact_binary_equivalence_to_hdx_confirmed": false,
+  "catalogue_metadata": {
+    "url": "https://energydata.info/api/3/action/package_show?id=global-cyclone-hazard",
+    "sha256": "d18dfa0b5e131c50198fd3ef577f3196075614c40eb29818160087f2bab35b67",
+    "licence_id": "CC-BY-4.0",
+    "licence_conflict": "EnergyData CC-BY-4.0 label differs from HDX noncommercial scientific-use terms; not resolved by choosing a catalogue label."
+  },
+  "resource_responses": [
+    {
+      "id": "f6c2359a-8c28-4fdd-96f0-c1c5325f1ec6",
+      "name": "Global cyclone hazard 50 Year Return Period (GFDRR Geonode page)",
+      "requested_url": "https://www.geonode-gfdrrlab.org/layers/hazard:viento_mundo_tr50_int1",
+      "http_status": 200,
+      "content_type": "text/html",
+      "bytes": 233433,
+      "sha256": "ee53100caeb21bd58528e3ca5e5d21f6a5b2faf511e039b2e5d7658a99f5931d"
+    },
+    {
+      "id": "3f9c0bc1-093b-4fda-b4db-fc298616a55a",
+      "name": "Global cyclone hazard 1000 Year Return Period",
+      "requested_url": "https://www.geonode-gfdrrlab.org/uploaded/layers/2019/02/26/viento_mundo_tr1000_int1.tif",
+      "http_status": 200,
+      "content_type": "text/html",
+      "bytes": 233433,
+      "sha256": "ee53100caeb21bd58528e3ca5e5d21f6a5b2faf511e039b2e5d7658a99f5931d"
+    },
+    {
+      "id": "0be83e24-83d8-4e4f-8319-60c1825200ee",
+      "name": "Global cyclone hazard 100 Year Return Period",
+      "requested_url": "https://www.geonode-gfdrrlab.org/uploaded/layers/2019/02/26/viento_mundo_tr100_int1_afg5XsL.tif",
+      "http_status": 200,
+      "content_type": "text/html",
+      "bytes": 233433,
+      "sha256": "ee53100caeb21bd58528e3ca5e5d21f6a5b2faf511e039b2e5d7658a99f5931d"
+    }
+  ],
+  "raster_file_acquired": false,
+  "response_interpretation": "All three tested original GeoNode URLs returned byte-identical text/html responses whose title concerns unrelated logistics content. HTTP 200 is not a successful raster retrieval. No TIFF was accepted or used.",
+  "singapore_values_from_energydata_checked": false,
+  "building_overlay_performed": false,
+  "wsf_actual_input_identified": false,
+  "current_accessible_same_family_source": "Earlier HDX GAR15 archives were successfully downloaded and probed independently; do not assert byte equivalence to unavailable GeoTIFFs.",
+  "scope": "Public-source research only; no external inquiry; private jianzbit staging."
+}

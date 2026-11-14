@@ -22,5 +22,14 @@
     "building_exposure_update_performed": false,
     "maintainer_inquiry": "not_sent_user_selected_public_sources_only",
     "private_repository_confirmed": true
+  },
+  "energydata_followup": {
+    "session_id": "dba18dbf-5f7b-495e-a3d4-dea895999031",
+    "evidence_id": "3b40a8bd-2e61-44c4-82c2-eef69e87675a",
+    "artifact_id": "5d327eae-bbfd-4ce5-a7cd-dc4cbb76d256",
+    "status": "same_gar15_model_family_original_downloads_return_unrelated_html",
+    "new_raster_acquired": false,
+    "building_exposure_run": false,
+    "licence_discrepancy": "EnergyData CC-BY-4.0 versus HDX noncommercial scientific-use terms remains unresolved"
   }
 }
