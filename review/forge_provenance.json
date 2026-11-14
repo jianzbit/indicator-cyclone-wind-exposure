@@ -11,11 +11,16 @@
   "forge_code_approval": false,
   "bit_integration": "deferred_pending_review_and_future_tracked_repository_consultation",
   "latest_investigation": {
-    "session_id": "e3ef6335-74d5-4e54-bd28-b53480502dc2",
-    "evidence_id": "45116f59-12f9-432b-9681-8fa334d33de4",
-    "artifact_id": "da0b7e17-f7d2-41e4-a503-4dff13509773",
-    "status": "processing_unconfirmed_country_transfer_withdrawn",
+    "session_id": "f76006dd-2cf6-4a1e-b0dc-6e182cb12fcd",
+    "evidence_ids": [
+      "6a49d7f3-0c20-4ee6-ba05-3067a925b881",
+      "8d663ca9-b741-413a-a180-f8c780ffe77d"
+    ],
+    "artifact_id": "54cb7f16-6c71-42ea-9d8f-b82f41e4bcc5",
+    "finding_id": "c78124b8-2cd7-4a65-ab39-32f3d156fe05",
+    "status": "public_sources_audited_wsf_input_and_processing_unconfirmed",
     "building_exposure_update_performed": false,
-    "maintainer_inquiry": "draft_unsent"
+    "maintainer_inquiry": "not_sent_user_selected_public_sources_only",
+    "private_repository_confirmed": true
   }
 }

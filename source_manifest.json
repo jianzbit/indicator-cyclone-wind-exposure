@@ -31,7 +31,10 @@
   "building_exposure_computation_complete": false,
   "wsf_exact_wind_product_confirmed": false,
   "raw_diagnostic_source_commit": "1b98d5f913bc799b44e789022b75bbabf42c0871",
-  "forge_investigation_session_id": "e3ef6335-74d5-4e54-bd28-b53480502dc2",
+  "forge_investigation_session_id": "f76006dd-2cf6-4a1e-b0dc-6e182cb12fcd",
   "method_evidence_ledger": "review/wsf_processing_evidence.json",
-  "processing_audit": "review/WSF_PROCESSING_AUDIT.md"
+  "processing_audit": "review/WSF_PROCESSING_AUDIT.md",
+  "public_source_audit": "results/public_source_audit.json",
+  "source_options": "review/CYCLONE_DATA_OPTIONS.md",
+  "external_contact_policy": "public sources only; no maintainer inquiry sent"
 }

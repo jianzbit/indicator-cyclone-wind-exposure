@@ -1,0 +1,461 @@
+{
+  "status": "public_source_audit_partial_spatial_method_unconfirmed",
+  "country": "SGP",
+  "external_contact_policy": "public sources only; user declined sending inquiry",
+  "building_exposure_run_performed": false,
+  "country_to_building_transfer_performed": false,
+  "building_hazard_results": null,
+  "exact_wsf_wind_input_identified": false,
+  "wsf_singapore_mask_and_classification_rules_confirmed": false,
+  "public_layer_inventory": [
+    {
+      "version": "v1",
+      "rows": 2,
+      "categories": [
+        "WSF"
+      ],
+      "layer_names": [
+        "Tracker",
+        "Population"
+      ],
+      "cyclone_layer_records": 0
+    },
+    {
+      "version": "v2",
+      "rows": 2,
+      "categories": [
+        "WSF"
+      ],
+      "layer_names": [
+        "Tracker",
+        "Population"
+      ],
+      "cyclone_layer_records": 0
+    },
+    {
+      "version": "v3",
+      "rows": 2,
+      "categories": [
+        "WSF"
+      ],
+      "layer_names": [
+        "Tracker",
+        "Population"
+      ],
+      "cyclone_layer_records": 0
+    },
+    {
+      "version": "v4",
+      "rows": 2,
+      "categories": [
+        "WSF"
+      ],
+      "layer_names": [
+        "Tracker",
+        "Population"
+      ],
+      "cyclone_layer_records": 0
+    },
+    {
+      "version": "v5",
+      "rows": 1,
+      "categories": [
+        "WSF"
+      ],
+      "layer_names": [
+        "Tracker"
+      ],
+      "cyclone_layer_records": 0
+    },
+    {
+      "version": "v6",
+      "rows": 1,
+      "categories": [
+        "WSF"
+      ],
+      "layer_names": [
+        "Tracker"
+      ],
+      "cyclone_layer_records": 0
+    },
+    {
+      "version": "v7",
+      "rows": 1,
+      "categories": [
+        "WSF"
+      ],
+      "layer_names": [
+        "Tracker"
+      ],
+      "cyclone_layer_records": 0
+    },
+    {
+      "version": "v7.1",
+      "rows": 1,
+      "categories": [
+        "WSF"
+      ],
+      "layer_names": [
+        "Tracker"
+      ],
+      "cyclone_layer_records": 0
+    },
+    {
+      "version": "v8",
+      "rows": 1,
+      "categories": [
+        "WSF"
+      ],
+      "layer_names": [
+        "Tracker"
+      ],
+      "cyclone_layer_records": 0
+    }
+  ],
+  "wsf_country_reference_observations": [
+    {
+      "scenario": "2020",
+      "return_period": "1000y",
+      "dated_records": 20,
+      "levels_observed": [
+        0
+      ],
+      "latest_rows": [
+        {
+          "start_date": "2025-07-01",
+          "end_date": "2025-12-31",
+          "level": 0,
+          "hazard_builtup_area": 200.32052759391757,
+          "total_builtup_area": 200.32052759391757
+        }
+      ],
+      "population": "WSF built-up area; not Overture buildings"
+    },
+    {
+      "scenario": "2020",
+      "return_period": "100y",
+      "dated_records": 20,
+      "levels_observed": [
+        0
+      ],
+      "latest_rows": [
+        {
+          "start_date": "2025-07-01",
+          "end_date": "2025-12-31",
+          "level": 0,
+          "hazard_builtup_area": 200.32052759391757,
+          "total_builtup_area": 200.32052759391757
+        }
+      ],
+      "population": "WSF built-up area; not Overture buildings"
+    },
+    {
+      "scenario": "2020",
+      "return_period": "10y",
+      "dated_records": 20,
+      "levels_observed": [
+        0
+      ],
+      "latest_rows": [
+        {
+          "start_date": "2025-07-01",
+          "end_date": "2025-12-31",
+          "level": 0,
+          "hazard_builtup_area": 200.32052759391757,
+          "total_builtup_area": 200.32052759391757
+        }
+      ],
+      "population": "WSF built-up area; not Overture buildings"
+    },
+    {
+      "scenario": "rpc85-2050",
+      "return_period": "1000y",
+      "dated_records": 20,
+      "levels_observed": [
+        0
+      ],
+      "latest_rows": [
+        {
+          "start_date": "2025-07-01",
+          "end_date": "2025-12-31",
+          "level": 0,
+          "hazard_builtup_area": 200.32052759391757,
+          "total_builtup_area": 200.32052759391757
+        }
+      ],
+      "population": "WSF built-up area; not Overture buildings"
+    },
+    {
+      "scenario": "rpc85-2050",
+      "return_period": "100y",
+      "dated_records": 20,
+      "levels_observed": [
+        0
+      ],
+      "latest_rows": [
+        {
+          "start_date": "2025-07-01",
+          "end_date": "2025-12-31",
+          "level": 0,
+          "hazard_builtup_area": 200.32052759391757,
+          "total_builtup_area": 200.32052759391757
+        }
+      ],
+      "population": "WSF built-up area; not Overture buildings"
+    },
+    {
+      "scenario": "rpc85-2050",
+      "return_period": "10y",
+      "dated_records": 20,
+      "levels_observed": [
+        0
+      ],
+      "latest_rows": [
+        {
+          "start_date": "2025-07-01",
+          "end_date": "2025-12-31",
+          "level": 0,
+          "hazard_builtup_area": 200.32052759391757,
+          "total_builtup_area": 200.32052759391757
+        }
+      ],
+      "population": "WSF built-up area; not Overture buildings"
+    }
+  ],
+  "wsf_cyclone_metadata_sources": [
+    {
+      "scenario": "2020",
+      "return_period": "10y",
+      "source": "https://www.nature.com/articles/s41597-020-0381-2.pdf"
+    },
+    {
+      "scenario": "2020",
+      "return_period": "100y",
+      "source": "https://www.nature.com/articles/s41597-020-0381-2.pdf"
+    },
+    {
+      "scenario": "2020",
+      "return_period": "1000y",
+      "source": "https://www.nature.com/articles/s41597-020-0381-2.pdf"
+    },
+    {
+      "scenario": "rpc85-2050",
+      "return_period": "10y",
+      "source": "https://www.nature.com/articles/s41597-020-0381-2.pdf"
+    },
+    {
+      "scenario": "rpc85-2050",
+      "return_period": "100y",
+      "source": "https://www.nature.com/articles/s41597-020-0381-2.pdf"
+    },
+    {
+      "scenario": "rpc85-2050",
+      "return_period": "1000y",
+      "source": "https://www.nature.com/articles/s41597-020-0381-2.pdf"
+    }
+  ],
+  "public_cyclone_statistics": {
+    "url": "https://wsf-platform.s3.eu-central-1.amazonaws.com/data/db/stats/20260101/v10/hazard_stats/admin/cyclone/part-00000-f208d762-6225-41b2-96e9-33cecbbc80ce-c000.snappy.parquet",
+    "file_bytes": 11285641,
+    "num_rows": 457992,
+    "columns": [
+      "start_date",
+      "end_date",
+      "subcategory",
+      "scenario",
+      "return_period",
+      "adm0",
+      "adm1",
+      "wb_region",
+      "continent",
+      "total_area",
+      "total_builtup_area",
+      "hazard_builtup_area_0",
+      "hazard_builtup_area_1",
+      "hazard_builtup_area_2",
+      "hazard_builtup_area_3",
+      "hazard_builtup_area_4",
+      "hazard_builtup_area_5",
+      "hazard_builtup_area_6",
+      "agg_level"
+    ],
+    "input_raster_or_processing_code_recorded_in_footer": false,
+    "interpretation": "Published table contains already aggregated class areas, not a wind raster."
+  },
+  "worldbank_candidate_raster_checks": [
+    {
+      "file": "hzd-sea-stc-rp100.tif",
+      "return_period_years": 100,
+      "crs": "EPSG:4326",
+      "bounds": [
+        10.05,
+        -60.05,
+        240.05,
+        60.05000000000001
+      ],
+      "resolution_degrees": [
+        0.1,
+        0.1
+      ],
+      "nodata_metadata": null,
+      "query_bbox": [
+        103.6053499,
+        1.1890457,
+        104.0885094,
+        1.4708518
+      ],
+      "bbox_intersecting_cells": 24,
+      "unmasked_cells": 24,
+      "stored_values": [
+        0.0
+      ],
+      "probe_103_82E_1_35N": 0.0,
+      "zero_value_semantics_confirmed": false,
+      "identity_as_wsf_input_confirmed": false,
+      "building_overlay_performed": false
+    },
+    {
+      "file": "hzd-sea-stc-rp1000.tif",
+      "return_period_years": 1000,
+      "crs": "EPSG:4326",
+      "bounds": [
+        10.05,
+        -60.05,
+        240.05,
+        60.05000000000001
+      ],
+      "resolution_degrees": [
+        0.1,
+        0.1
+      ],
+      "nodata_metadata": null,
+      "query_bbox": [
+        103.6053499,
+        1.1890457,
+        104.0885094,
+        1.4708518
+      ],
+      "bbox_intersecting_cells": 24,
+      "unmasked_cells": 24,
+      "stored_values": [
+        0.0
+      ],
+      "probe_103_82E_1_35N": 0.0,
+      "zero_value_semantics_confirmed": false,
+      "identity_as_wsf_input_confirmed": false,
+      "building_overlay_performed": false
+    },
+    {
+      "file": "hzd-sea-stc-rp10000.tif",
+      "return_period_years": 10000,
+      "crs": "EPSG:4326",
+      "bounds": [
+        10.05,
+        -60.05,
+        240.05,
+        60.05000000000001
+      ],
+      "resolution_degrees": [
+        0.1,
+        0.1
+      ],
+      "nodata_metadata": null,
+      "query_bbox": [
+        103.6053499,
+        1.1890457,
+        104.0885094,
+        1.4708518
+      ],
+      "bbox_intersecting_cells": 24,
+      "unmasked_cells": 24,
+      "stored_values": [
+        0.0
+      ],
+      "probe_103_82E_1_35N": 0.0,
+      "zero_value_semantics_confirmed": false,
+      "identity_as_wsf_input_confirmed": false,
+      "building_overlay_performed": false
+    }
+  ],
+  "hdx_gar15_candidate_raster_checks": [
+    {
+      "file": "VIENTO_MUNDO_TR100_INT1.grd",
+      "return_period_years": 100,
+      "driver": "GSBG",
+      "embedded_crs": "None",
+      "embedded_units": [
+        null
+      ],
+      "bounds": [
+        -180.13566066745048,
+        -55.13566066745048,
+        179.9077507461337,
+        59.904585330559826
+      ],
+      "native_coordinate_spacing": [
+        0.2713213349009677,
+        0.2713213349009677
+      ],
+      "nodata": 1.701410009187828e+38,
+      "probe_requires_geographic_lon_lat_interpretation": true,
+      "bbox_intersecting_cells": 6,
+      "bbox_unmasked_cells": 6,
+      "bbox_stored_values": [
+        6.0187458992004395,
+        6.1181817054748535,
+        6.19163703918457,
+        7.401924133300781,
+        7.520803451538086,
+        7.611475467681885
+      ],
+      "probe_103_82E_1_35N_raw": 7.520803451538086,
+      "building_overlay_performed": false,
+      "identity_as_wsf_input_confirmed": false
+    },
+    {
+      "file": "VIENTO_MUNDO_TR1000_INT1.grd",
+      "return_period_years": 1000,
+      "driver": "GSBG",
+      "embedded_crs": "None",
+      "embedded_units": [
+        null
+      ],
+      "bounds": [
+        -180.13566066745048,
+        -55.13566066745048,
+        179.9077507461337,
+        59.904585330559826
+      ],
+      "native_coordinate_spacing": [
+        0.2713213349009677,
+        0.2713213349009677
+      ],
+      "nodata": 1.701410009187828e+38,
+      "probe_requires_geographic_lon_lat_interpretation": true,
+      "bbox_intersecting_cells": 6,
+      "bbox_unmasked_cells": 6,
+      "bbox_stored_values": [
+        43.46550750732422,
+        43.964229583740234,
+        44.37003707885742,
+        46.57110595703125,
+        47.09001922607422,
+        47.51618194580078
+      ],
+      "probe_103_82E_1_35N_raw": 47.09001922607422,
+      "building_overlay_performed": false,
+      "identity_as_wsf_input_confirmed": false
+    }
+  ],
+  "climate_data_factory": {
+    "documentation_url": "https://docs.theclimatedatafactory.com/datasets/climate-projections/tropical-cyclones-cmip6-era5land/",
+    "original_products": [
+      "10.4121/12705164.v4",
+      "10.4121/14510817.v4"
+    ],
+    "new_independent_hazard_model": false,
+    "singapore_actual_file_values_checked": false,
+    "availability": "Convenience assembly for clients; request link, not a public file examined here."
+  },
+  "interpretation": "The World Bank candidate contains unmasked stored zeros around Singapore. Neither GDAL's valid mask nor the catalogue's Singapore coverage label establishes whether those zeros encode below-threshold wind or padding outside a model domain. No zero wind, zero damage risk or Very Low class is assigned to Overture buildings. Public WSF statistics and candidate similarity do not identify WSF's actual raster."
+}

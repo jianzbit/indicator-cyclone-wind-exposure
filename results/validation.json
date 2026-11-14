@@ -11,5 +11,8 @@
   "country_to_building_transfer": "withdrawn_prohibited",
   "no_country_transfer_regression": "passed",
   "raw_diagnostic_source_commit": "1b98d5f913bc799b44e789022b75bbabf42c0871",
-  "new_building_exposure_run": false
+  "new_building_exposure_run": false,
+  "public_audit_input_hashes_verified": 46,
+  "public_wsf_layer_versions_checked": 9,
+  "hdx_alternative_probe_only": true
 }

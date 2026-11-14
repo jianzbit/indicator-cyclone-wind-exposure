@@ -56,7 +56,7 @@
   "spatial_resampling_confirmed": false,
   "exact_wind_input_identified": false,
   "classification_raster_obtained": false,
-  "maintainer_inquiry_status": "draft_not_sent",
+  "maintainer_inquiry_status": "not_sent_user_selected_public_sources_only",
   "sources": [
     {
       "url": "https://worldsettlementfootprint.com/",
@@ -148,5 +148,17 @@
     "limitation": "bounded public/indexed search, not proof of universal absence"
   },
   "raw_diagnostic_provenance_commit": "1b98d5f913bc799b44e789022b75bbabf42c0871",
-  "new_tests": "7 passed"
+  "new_tests": "7 passed",
+  "public_storage_continuation": {
+    "session_id": "f76006dd-2cf6-4a1e-b0dc-6e182cb12fcd",
+    "input_manifest": "review/public_source_inputs.json",
+    "input_records": 46,
+    "public_layer_versions_checked": 9,
+    "current_cyclone_statistics_rows": 457992,
+    "actual_wsf_raster_identified": false,
+    "new_building_exposure_run": false,
+    "audit_output": "results/public_source_audit.json",
+    "data_options": "review/CYCLONE_DATA_OPTIONS.md",
+    "alternative_sources_are_wsf_input_confirmation": false
+  }
 }

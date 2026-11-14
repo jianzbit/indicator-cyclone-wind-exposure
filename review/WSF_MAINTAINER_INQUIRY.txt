@@ -1,4 +1,4 @@
-DRAFT - NOT SENT
+DRAFT - NOT SENT - USER REQUESTED PUBLIC-SOURCE RESEARCH ONLY
 To: Mattia Marconcini <mattia.marconcini@mindearth.ch>
 Cc: Federico Oldani <federico.oldani@mindearth.ch>
 Subject: WSF cyclone preprocessing, class boundaries and Singapore coverage

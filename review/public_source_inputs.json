@@ -1,0 +1,370 @@
+{
+  "audit_date": "2026-11-14",
+  "scope": "Public-source candidate audit only; no building classes.",
+  "files": [
+    {
+      "path": "data/investigation/continuation/published_s3_layers_listing.xml",
+      "url": "https://wsf-platform.s3.eu-central-1.amazonaws.com/?list-type=2&prefix=data%2Flayers%2F&max-keys=100",
+      "sha256": "9d7b2d9bb18969bb6434390e4dcd23dd3533e3c927be5448609f664422b32c94",
+      "bytes": 35654,
+      "snapshot_file_time_utc": "2026-11-14T23:02:03.246904+00:00",
+      "listing_truncated": true
+    },
+    {
+      "path": "data/investigation/continuation/s3_current_admin_cyclone_stats.xml",
+      "url": "https://wsf-platform.s3.eu-central-1.amazonaws.com/?list-type=2&prefix=data%2Fdb%2Fstats%2F20260101%2Fv10%2Fhazard_stats%2Fadmin%2Fcyclone%2F&delimiter=%2F&max-keys=100",
+      "sha256": "256053a841705ff6b7e8090b7c436efcb3c5b241d362a2d25a5f7d71d56c621a",
+      "bytes": 1076,
+      "snapshot_file_time_utc": "2026-11-14T23:05:48.936598+00:00",
+      "listing_truncated": false
+    },
+    {
+      "path": "data/investigation/continuation/s3_current_admin_hazard_stats.xml",
+      "url": "https://wsf-platform.s3.eu-central-1.amazonaws.com/?list-type=2&prefix=data%2Fdb%2Fstats%2F20260101%2Fv10%2Fhazard_stats%2Fadmin%2F&delimiter=%2F&max-keys=100",
+      "sha256": "fbfadbd99ee93e96f4faa197113a5260e8078793ca1598e261db7132d0a69803",
+      "bytes": 830,
+      "snapshot_file_time_utc": "2026-11-14T23:05:36.652926+00:00",
+      "listing_truncated": false
+    },
+    {
+      "path": "data/investigation/continuation/s3_current_hazard_stats.xml",
+      "url": "https://wsf-platform.s3.eu-central-1.amazonaws.com/?list-type=2&prefix=data%2Fdb%2Fstats%2F20260101%2Fv10%2Fhazard_stats%2F&delimiter=%2F&max-keys=100",
+      "sha256": "5896984c65664a0fb852a5163acfa5eb1cc73510bb1e28296aa4fc85efb473a3",
+      "bytes": 500,
+      "snapshot_file_time_utc": "2026-11-14T23:05:08.729194+00:00",
+      "listing_truncated": false
+    },
+    {
+      "path": "data/investigation/continuation/s3_data_db_.xml",
+      "url": "https://wsf-platform.s3.eu-central-1.amazonaws.com/?list-type=2&prefix=data%2Fdb%2F&delimiter=%2F&max-keys=100",
+      "sha256": "7b91ec3d5be0597fa2ca999c0b17e19fa9eeeb4ef3559dfb18c9ead0d7310aa0",
+      "bytes": 611,
+      "snapshot_file_time_utc": "2026-11-14T23:02:49.466174+00:00",
+      "listing_truncated": false
+    },
+    {
+      "path": "data/investigation/continuation/s3_data_db_public_.xml",
+      "url": "https://wsf-platform.s3.eu-central-1.amazonaws.com/?list-type=2&prefix=data%2Fdb%2Fpublic%2F&delimiter=%2F&max-keys=100",
+      "sha256": "c3207342e994c6bcc063a3d1c47d9a6bcfb073fed12d70ed0e6af3afb768abd8",
+      "bytes": 895,
+      "snapshot_file_time_utc": "2026-11-14T23:03:20.947901+00:00",
+      "listing_truncated": false
+    },
+    {
+      "path": "data/investigation/continuation/s3_data_db_public_v8_.xml",
+      "url": "https://wsf-platform.s3.eu-central-1.amazonaws.com/?list-type=2&prefix=data%2Fdb%2Fpublic%2Fv8%2F&delimiter=%2F&max-keys=100",
+      "sha256": "fd9f5cd9c3ecf709ccf1ee4dcb823749a328c10290a97d6ee1f3863dc768f300",
+      "bytes": 2208,
+      "snapshot_file_time_utc": "2026-11-14T23:03:50.693676+00:00",
+      "listing_truncated": false
+    },
+    {
+      "path": "data/investigation/continuation/s3_data_db_stats_.xml",
+      "url": "https://wsf-platform.s3.eu-central-1.amazonaws.com/?list-type=2&prefix=data%2Fdb%2Fstats%2F&delimiter=%2F&max-keys=100",
+      "sha256": "019c3340e6fb8561fdf4e24d8c946905d6d1ab711d743ee192789dfc5bc714a6",
+      "bytes": 353,
+      "snapshot_file_time_utc": "2026-11-14T23:03:24.784505+00:00",
+      "listing_truncated": false
+    },
+    {
+      "path": "data/investigation/continuation/s3_data_db_stats_20260101_.xml",
+      "url": "https://wsf-platform.s3.eu-central-1.amazonaws.com/?list-type=2&prefix=data%2Fdb%2Fstats%2F20260101%2F&delimiter=%2F&max-keys=100",
+      "sha256": "22a1e99ef164f3eae6ebbd8e1eef5adc70d6d043ed9ce9550fdf68c9608b1378",
+      "bytes": 598,
+      "snapshot_file_time_utc": "2026-11-14T23:03:50.913140+00:00",
+      "listing_truncated": false
+    },
+    {
+      "path": "data/investigation/continuation/s3_data_directories.xml",
+      "url": "https://wsf-platform.s3.eu-central-1.amazonaws.com/?list-type=2&prefix=data%2F&delimiter=%2F&max-keys=100",
+      "sha256": "afa1365d1502995c5f5f481ac7093d38477c89a69c6d9376238edc9b9679ac49",
+      "bytes": 391,
+      "snapshot_file_time_utc": "2026-11-14T23:02:36.910869+00:00",
+      "listing_truncated": false
+    },
+    {
+      "path": "data/investigation/continuation/s3_hazard_directory.xml",
+      "url": "https://wsf-platform.s3.eu-central-1.amazonaws.com/?list-type=2&prefix=data%2Fdb%2Fhazard%2F&delimiter=%2F&max-keys=100",
+      "sha256": "28373b368259532b5e8acc928f70d8603881b50b316bcbb0bdd62e1e393c3185",
+      "bytes": 594,
+      "snapshot_file_time_utc": "2026-11-14T23:03:01.172740+00:00",
+      "listing_truncated": false
+    },
+    {
+      "path": "data/investigation/continuation/s3_layer_directories.xml",
+      "url": "https://wsf-platform.s3.eu-central-1.amazonaws.com/?list-type=2&prefix=data%2Flayers%2F&delimiter=%2F&max-keys=100",
+      "sha256": "84a941857e4d5327d17aef58c52f20b3eebb566553dc1a1942f5cf5d1ac91938",
+      "bytes": 468,
+      "snapshot_file_time_utc": "2026-11-14T23:02:37.261356+00:00",
+      "listing_truncated": false
+    },
+    {
+      "path": "data/investigation/continuation/s3_root.xml",
+      "url": "https://wsf-platform.s3.eu-central-1.amazonaws.com/?list-type=2&prefix=&delimiter=%2F&max-keys=100",
+      "sha256": "3459f4050ae3e878ccb592c3c6ca3cf302efe64b0a6eb0b180ba7dc3fd4ac38c",
+      "bytes": 4105,
+      "snapshot_file_time_utc": "2026-11-14T23:02:49.490640+00:00",
+      "listing_truncated": false
+    },
+    {
+      "path": "data/investigation/continuation/s3_stats_v10.xml",
+      "url": "https://wsf-platform.s3.eu-central-1.amazonaws.com/?list-type=2&prefix=data%2Fdb%2Fstats%2F20260101%2Fv10%2F&delimiter=%2F&max-keys=100",
+      "sha256": "285b3fd2713bf40b7c95fa85ca2f3ed77a110221f4cd6b3cb788c1393f568058",
+      "bytes": 475,
+      "snapshot_file_time_utc": "2026-11-14T23:04:25.746701+00:00",
+      "listing_truncated": false
+    },
+    {
+      "path": "data/investigation/continuation/wsf_v1_layers.parquet",
+      "url": "https://wsf-platform.s3.eu-central-1.amazonaws.com/data/db/public/v1/layers.parquet",
+      "sha256": "f5c4e330817be03b584ec08d9ff0bbee6dd6b98406172da7427547d973217717",
+      "bytes": 11845,
+      "snapshot_file_time_utc": "2026-11-14T23:04:43.017857+00:00"
+    },
+    {
+      "path": "data/investigation/continuation/wsf_v2_layers.parquet",
+      "url": "https://wsf-platform.s3.eu-central-1.amazonaws.com/data/db/public/v2/layers.parquet",
+      "sha256": "8ea904e6eb8c1cb68dec68897caa6762e73d48ce7c47beb3801115bdb456efe9",
+      "bytes": 11041,
+      "snapshot_file_time_utc": "2026-11-14T23:04:43.021871+00:00"
+    },
+    {
+      "path": "data/investigation/continuation/wsf_v3_layers.parquet",
+      "url": "https://wsf-platform.s3.eu-central-1.amazonaws.com/data/db/public/v3/layers.parquet",
+      "sha256": "d997ad8a2d37c13189e42a9483d99aa353221ce9a3d1a5ed4a13e28418771893",
+      "bytes": 11057,
+      "snapshot_file_time_utc": "2026-11-14T23:04:42.987908+00:00"
+    },
+    {
+      "path": "data/investigation/continuation/wsf_v4_layers.parquet",
+      "url": "https://wsf-platform.s3.eu-central-1.amazonaws.com/data/db/public/v4/layers.parquet",
+      "sha256": "d997ad8a2d37c13189e42a9483d99aa353221ce9a3d1a5ed4a13e28418771893",
+      "bytes": 11057,
+      "snapshot_file_time_utc": "2026-11-14T23:04:43.424505+00:00"
+    },
+    {
+      "path": "data/investigation/continuation/wsf_v5_layers.parquet",
+      "url": "https://wsf-platform.s3.eu-central-1.amazonaws.com/data/db/public/v5/layers.parquet",
+      "sha256": "fd8613baa9e8e96aaa5bc1195d86ba31650167d16eaa921170ef2fbc7ffb4b1f",
+      "bytes": 10964,
+      "snapshot_file_time_utc": "2026-11-14T23:04:43.448828+00:00"
+    },
+    {
+      "path": "data/investigation/continuation/wsf_v6_layers.parquet",
+      "url": "https://wsf-platform.s3.eu-central-1.amazonaws.com/data/db/public/v6/layers.parquet",
+      "sha256": "fd8613baa9e8e96aaa5bc1195d86ba31650167d16eaa921170ef2fbc7ffb4b1f",
+      "bytes": 10964,
+      "snapshot_file_time_utc": "2026-11-14T23:04:43.448999+00:00"
+    },
+    {
+      "path": "data/investigation/continuation/wsf_v7_layers.parquet",
+      "url": "https://wsf-platform.s3.eu-central-1.amazonaws.com/data/db/public/v7/layers.parquet",
+      "sha256": "fd8613baa9e8e96aaa5bc1195d86ba31650167d16eaa921170ef2fbc7ffb4b1f",
+      "bytes": 10964,
+      "snapshot_file_time_utc": "2026-11-14T23:04:43.803980+00:00"
+    },
+    {
+      "path": "data/investigation/continuation/wsf_v7.1_layers.parquet",
+      "url": "https://wsf-platform.s3.eu-central-1.amazonaws.com/data/db/public/v7.1/layers.parquet",
+      "sha256": "58658743cadd9a6e4b5c87aa51210dba0a37248a5b0d8117b58ccc9d6f0eaf87",
+      "bytes": 10962,
+      "snapshot_file_time_utc": "2026-11-14T23:04:43.804004+00:00"
+    },
+    {
+      "path": "data/investigation/continuation/wsf_v8_layers.parquet",
+      "url": "https://wsf-platform.s3.eu-central-1.amazonaws.com/data/db/public/v8/layers.parquet",
+      "sha256": "58658743cadd9a6e4b5c87aa51210dba0a37248a5b0d8117b58ccc9d6f0eaf87",
+      "bytes": 10962,
+      "snapshot_file_time_utc": "2026-11-14T23:04:09.073170+00:00"
+    },
+    {
+      "path": "data/investigation/continuation/wsf_v8_stats_meta.parquet",
+      "url": "https://wsf-platform.s3.eu-central-1.amazonaws.com/data/db/public/v8/stats_meta.parquet",
+      "sha256": "3281e99daa4572ccb96f717b34387bb946b14e64cc03577716ba6e3cdf2cfe57",
+      "bytes": 9317,
+      "snapshot_file_time_utc": "2026-11-14T23:04:09.107851+00:00"
+    },
+    {
+      "path": "data/investigation/continuation/wsf_v8_legend_value.parquet",
+      "url": "https://wsf-platform.s3.eu-central-1.amazonaws.com/data/db/public/v8/legend_value.parquet",
+      "sha256": "291e174de81d6f53f6b09b9846d71f851ac6eb0d9d0b245172c75e4fc597177f",
+      "bytes": 4374,
+      "snapshot_file_time_utc": "2026-11-14T23:04:09.073192+00:00"
+    },
+    {
+      "path": "data/investigation/continuation/wsf_hazard_table.parquet",
+      "url": "https://wsf-platform.s3.eu-central-1.amazonaws.com/data/db/hazard/hazard.parquet",
+      "sha256": "a8445d6b4882cfc34dbf96521f4961111705e14aa3d7371bd7856e8e39f346cd",
+      "bytes": 4364,
+      "snapshot_file_time_utc": "2026-11-14T23:03:10.079290+00:00"
+    },
+    {
+      "path": "data/investigation/continuation/wsf_sgp_current.json",
+      "url": "https://worldsettlementfootprint.com/api/statistics/adm0?ids=SGP&category=Cyclone",
+      "sha256": "5f9fa87e171445eebd705e2ba22b8f820272d65b1f5e08900f0a332f1a396551",
+      "bytes": 47341,
+      "snapshot_file_time_utc": "2026-11-14T23:02:04.552460+00:00"
+    },
+    {
+      "path": "data/investigation/continuation/wsf_hazard_metadata_current.json",
+      "url": "https://worldsettlementfootprint.com/api/statistics/hazard_metadata?category=cyclone",
+      "sha256": "674287635610e89c5384adc951c0ed00c8619b15747658ddd34785f5a86938a8",
+      "bytes": 4208,
+      "snapshot_file_time_utc": "2026-11-14T23:02:04.145877+00:00"
+    },
+    {
+      "path": "data/investigation/continuation/wsf_cyclone_success_manifest.json",
+      "url": "https://wsf-platform.s3.eu-central-1.amazonaws.com/data/db/stats/20260101/v10/hazard_stats/admin/cyclone/_SUCCESS",
+      "sha256": "f4f44b67da0ae0e8891d232e7ae319251f62cc48e1976d8be7d0c8f00f8a868e",
+      "bytes": 12166,
+      "snapshot_file_time_utc": "2026-11-14T23:06:08.210809+00:00"
+    },
+    {
+      "path": "data/investigation/continuation/wsf_cyclone_parquet_footer.bin",
+      "url": "https://wsf-platform.s3.eu-central-1.amazonaws.com/data/db/stats/20260101/v10/hazard_stats/admin/cyclone/part-00000-f208d762-6225-41b2-96e9-33cecbbc80ce-c000.snappy.parquet",
+      "sha256": "bdd0508cab83a76312ba7cb120fbabb9c4fe0ac1825c68f63c8ff5922596fc30",
+      "bytes": 65536,
+      "snapshot_file_time_utc": "2026-11-14T23:06:08.744826+00:00",
+      "http_range": "bytes=-65536",
+      "content_range": "bytes 11220105-11285640/11285641"
+    },
+    {
+      "path": "data/investigation/continuation/wsf_cyclone_stats_footer_metadata.json",
+      "url": "https://wsf-platform.s3.eu-central-1.amazonaws.com/data/db/stats/20260101/v10/hazard_stats/admin/cyclone/part-00000-f208d762-6225-41b2-96e9-33cecbbc80ce-c000.snappy.parquet",
+      "sha256": "abe179f6d30bb88aad071ee1121bcaf02ec83ff16ef29e59528f7495d59ebcd3",
+      "bytes": 3297,
+      "snapshot_file_time_utc": "2026-11-14T23:06:08.745364+00:00",
+      "derived": "Decoded schema and metadata from bounded Parquet footer"
+    },
+    {
+      "path": "data/investigation/continuation/worldbank_sea_catalog.html",
+      "url": "https://datacatalog.worldbank.org/search/dataset/0042422/south-east-asia-strong-wind-hazard-tropical-cyclone",
+      "sha256": "f4e3ec1618fd60933540d7fdeecc5916a28ddae0ca2591c010d714390b53874e",
+      "bytes": 59253,
+      "snapshot_file_time_utc": "2026-11-14T23:08:31.300957+00:00"
+    },
+    {
+      "path": "data/investigation/continuation/worldbank_sea_wind_zip_inventory.json",
+      "url": "https://datacatalogfiles.worldbank.org/ddh-published/0042422/1/DR0053217/hzd-sea-stc.zip",
+      "sha256": "0e98a6be94c3a5d03a9e51d7d084a5e504bf13b264e033af7c5f6b48be445a49",
+      "bytes": 3037,
+      "snapshot_file_time_utc": "2026-11-14T23:07:19.545493+00:00",
+      "derived": "Remote ZIP central directory inventory"
+    },
+    {
+      "path": "data/investigation/continuation/hzd-sea-stc-rp100.tif",
+      "url": "https://datacatalogfiles.worldbank.org/ddh-published/0042422/1/DR0053217/hzd-sea-stc.zip",
+      "sha256": "594ade3f9737e0bb0f6405e99a02abbd0239cf6f2c19c2e6ceb5dffd24616938",
+      "bytes": 5302560,
+      "snapshot_file_time_utc": "2026-11-14T23:07:20.040938+00:00",
+      "archive_member": "hzd-sea-stc-rp100.tif"
+    },
+    {
+      "path": "data/investigation/continuation/hzd-sea-stc-rp1000.tif",
+      "url": "https://datacatalogfiles.worldbank.org/ddh-published/0042422/1/DR0053217/hzd-sea-stc.zip",
+      "sha256": "638c5bff58281b7757a33dcfc3a19421989812335ae8c2d723913100ce6e3dab",
+      "bytes": 6244596,
+      "snapshot_file_time_utc": "2026-11-14T23:07:20.697898+00:00",
+      "archive_member": "hzd-sea-stc-rp1000.tif"
+    },
+    {
+      "path": "data/investigation/continuation/hzd-sea-stc-rp10000.tif",
+      "url": "https://datacatalogfiles.worldbank.org/ddh-published/0042422/1/DR0053217/hzd-sea-stc.zip",
+      "sha256": "46434f9ce28fddcaea7632a82533903a4c5cf09b9df161e9d92b3b9688a1ea4b",
+      "bytes": 6718523,
+      "snapshot_file_time_utc": "2026-11-14T23:07:21.069167+00:00",
+      "archive_member": "hzd-sea-stc-rp10000.tif"
+    },
+    {
+      "path": "data/investigation/continuation/hdx_cyclone_rp100.json",
+      "url": "https://data.humdata.org/api/3/action/package_show?id=cyclone-wind-100-years-return-period",
+      "sha256": "17e8cdb1ab52f1cf7d41523fffc5cdfe072da80130bd8ebdeb3596c77152e9af",
+      "bytes": 14549,
+      "snapshot_file_time_utc": "2026-11-14T23:11:10.887405+00:00"
+    },
+    {
+      "path": "data/investigation/continuation/hdx_gar15_rp100.zip",
+      "url": "https://data.humdata.org/dataset/6366ac1f-6bed-42e9-b96e-22ef81008931/resource/202221dd-a79d-4ce5-93d7-f34f7514aeb2/download/viento-mundo-tr100-int1-g152.zip",
+      "sha256": "0f8f70fc5a4136c66009c308f20b07fa9460ef754e01e13dbb3224b46f2880cc",
+      "bytes": 1391322,
+      "snapshot_file_time_utc": "2026-11-14T23:11:38.206153+00:00"
+    },
+    {
+      "path": "data/investigation/continuation/hdx_gar15_rp100/VIENTO_MUNDO_TR100_INT1.grd",
+      "url": "https://data.humdata.org/dataset/6366ac1f-6bed-42e9-b96e-22ef81008931/resource/202221dd-a79d-4ce5-93d7-f34f7514aeb2/download/viento-mundo-tr100-int1-g152.zip",
+      "sha256": "10582d9c05578a200248f785ddb426a175856dfc1fb5feb28035c30100619f3c",
+      "bytes": 2250648,
+      "snapshot_file_time_utc": "2026-11-14T23:11:38.216133+00:00",
+      "archive_member": "VIENTO_MUNDO_TR100_INT1.grd"
+    },
+    {
+      "path": "data/investigation/continuation/hdx_gar15_rp1000.zip",
+      "url": "https://data.humdata.org/dataset/6366ac1f-6bed-42e9-b96e-22ef81008931/resource/2d09f2cd-0fc8-420a-ac70-2450c2f251a0/download/viento-mundo-tr1000-int1-g151.zip",
+      "sha256": "d8077c6bb3ae8c56201ec830779e77a65768cf13e63ab240cd35790ef817d12a",
+      "bytes": 1368419,
+      "snapshot_file_time_utc": "2026-11-14T23:11:39.440918+00:00"
+    },
+    {
+      "path": "data/investigation/continuation/hdx_gar15_rp1000/VIENTO_MUNDO_TR1000_INT1.grd",
+      "url": "https://data.humdata.org/dataset/6366ac1f-6bed-42e9-b96e-22ef81008931/resource/2d09f2cd-0fc8-420a-ac70-2450c2f251a0/download/viento-mundo-tr1000-int1-g151.zip",
+      "sha256": "183ee3cc4f7a0c6f5985d345adacfd8ec4d6c17cde57dcc7684d7565b9d5edcc",
+      "bytes": 2250648,
+      "snapshot_file_time_utc": "2026-11-14T23:11:39.446639+00:00",
+      "archive_member": "VIENTO_MUNDO_TR1000_INT1.grd"
+    },
+    {
+      "path": "data/investigation/continuation/giri_cyclone.html",
+      "url": "https://giri.unepgrid.ch/facts-figures/cyclone",
+      "sha256": "e3c2d2ef1fafabda824def1f1e91d1f2843003c5a52a26af864132021474a1ab",
+      "bytes": 46652,
+      "snapshot_file_time_utc": "2026-11-14T23:10:44.285229+00:00"
+    },
+    {
+      "path": "data/investigation/continuation/giri_faq.html",
+      "url": "https://giri.unepgrid.ch/faq",
+      "sha256": "0827a1d14a2dae9e274b30fe63e4822e71d4cda350b8144aabcaddb212794f2c",
+      "bytes": 47776,
+      "snapshot_file_time_utc": "2026-11-14T23:10:44.292782+00:00"
+    },
+    {
+      "path": "data/investigation/continuation/noaa_ibtracs.html",
+      "url": "https://www.ncei.noaa.gov/products/international-best-track-archive",
+      "sha256": "5daee1f94f1cec992e337dde722ed741867e9f8628865e8b90cf8fc5b0bbd186",
+      "bytes": 111766,
+      "snapshot_file_time_utc": "2026-11-14T23:10:44.189941+00:00"
+    },
+    {
+      "path": "data/investigation/continuation/climada_tc.html",
+      "url": "https://climada-python.readthedocs.io/en/stable/user-guide/climada_hazard_TropCyclone.html",
+      "sha256": "327dd29f858319a64d5e0e7ca963c69e14a528164ead8f34d38faf4fa91bb265",
+      "bytes": 176881,
+      "snapshot_file_time_utc": "2026-11-14T23:10:44.432791+00:00"
+    },
+    {
+      "path": "data/investigation/continuation/worldbank_sea_risk.html",
+      "url": "https://datacatalog.worldbank.org/search/dataset/0050606/south-east-asia-strong-wind-risk-tropical-cyclone",
+      "sha256": "e93f2899e206e0e97788125bbaed86eefd4b9dd9cf1766791d3836f139d9dce9",
+      "bytes": 65065,
+      "snapshot_file_time_utc": "2026-11-14T23:10:44.615629+00:00"
+    }
+  ],
+  "web_only_sources": [
+    {
+      "url": "https://docs.theclimatedatafactory.com/datasets/climate-projections/tropical-cyclones-cmip6-era5land/",
+      "retrieval": "Browser search/open tool returned official documentation; requests client returned HTTP 403. No provider data file was acquired.",
+      "checked_facts": [
+        "Historical source 10.4121/12705164.v4",
+        "Future source 10.4121/14510817.v4",
+        "Global convenience assembly for clients",
+        "No Singapore file or mask examined"
+      ]
+    },
+    {
+      "url": "https://thinkhazard.org/en/report/921-china-shandong-sheng/CY",
+      "retrieval": "Official page read with web tool",
+      "checked_facts": [
+        "CY-GLOBAL-GAR15 source units listed as km/h"
+      ]
+    }
+  ]
+}
