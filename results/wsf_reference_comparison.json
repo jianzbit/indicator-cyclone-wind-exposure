@@ -1,0 +1,144 @@
+{
+  "country": "SGP",
+  "status": "comparison_and_conditional_transfer_pending_review",
+  "scientific_validation": "not_established",
+  "review_required": true,
+  "mapped_overture_buildings": 232804,
+  "wsf_country_statistics_are_observed": true,
+  "overture_class_transfer_is_inferred": true,
+  "wsf_raster_preprocessing_reproduced": false,
+  "numeric_local_wind_recovered": false,
+  "source_urls": {
+    "wsf_sgp_cyclone_statistics.json": "https://worldsettlementfootprint.com/api/statistics/adm0?ids=SGP&category=Cyclone",
+    "wsf_hazard_metadata.json": "https://worldsettlementfootprint.com/api/statistics/hazard_metadata"
+  },
+  "return_periods": {
+    "10": {
+      "observed_wsf_reference": {
+        "country": "SGP",
+        "return_period_years": 10,
+        "scenario": "2020",
+        "start_date": "2025-07-01",
+        "end_date": "2025-12-31",
+        "level": 0,
+        "label": "Very Low",
+        "description": "<18 m/s",
+        "builtup_area_in_class_km2": 200.32052759391757,
+        "total_builtup_area_km2": 200.32052759391757,
+        "percent_of_wsf_builtup": 100.0,
+        "dated_reference_records_checked": 20,
+        "all_dates_uniform_very_low": true
+      },
+      "original_storm_extent_check": {
+        "bounds": [
+          100.05,
+          4.950000000000003,
+          180.15,
+          59.95
+        ],
+        "nodata": null,
+        "sha256": "42569438802fc008994bc7120c2ee9a5524cd83d6b90a9a83449af931991f206",
+        "all_selected_points_south_of_raster": true
+      },
+      "strict_storm_valid_wind_buildings": 0,
+      "strict_storm_numeric_wind_ms": null,
+      "conditional_transfer_to_overture": {
+        "assumption": "Apply WSF's uniform Singapore built-up class to the selected Singapore Overture inventory.",
+        "evidence_status": "inferred_from_country_aggregate; not_building_level_raster_observation",
+        "very_low_buildings": 232804,
+        "very_low_share_percent": 100.0,
+        "low_or_higher_buildings": 0,
+        "low_or_higher_share_percent": 0.0,
+        "very_low_boundary_clipped_footprint_m2": 104832466.08462855,
+        "very_low_footprint_share_percent": 100.0,
+        "numeric_wind_speed_ms": null,
+        "limitation": "WSF built-up area and Overture buildings are different populations. WSF preprocessing has not been recovered. This scenario is not a direct wind measurement or a validated building hazard map."
+      }
+    },
+    "100": {
+      "observed_wsf_reference": {
+        "country": "SGP",
+        "return_period_years": 100,
+        "scenario": "2020",
+        "start_date": "2025-07-01",
+        "end_date": "2025-12-31",
+        "level": 0,
+        "label": "Very Low",
+        "description": "<18 m/s",
+        "builtup_area_in_class_km2": 200.32052759391757,
+        "total_builtup_area_km2": 200.32052759391757,
+        "percent_of_wsf_builtup": 100.0,
+        "dated_reference_records_checked": 20,
+        "all_dates_uniform_very_low": true
+      },
+      "original_storm_extent_check": {
+        "bounds": [
+          100.05,
+          4.950000000000003,
+          180.15,
+          59.95
+        ],
+        "nodata": null,
+        "sha256": "c66529714a153720b47a5f23df570498e30e5f8e167c659fdde6cfc37f0c2109",
+        "all_selected_points_south_of_raster": true
+      },
+      "strict_storm_valid_wind_buildings": 0,
+      "strict_storm_numeric_wind_ms": null,
+      "conditional_transfer_to_overture": {
+        "assumption": "Apply WSF's uniform Singapore built-up class to the selected Singapore Overture inventory.",
+        "evidence_status": "inferred_from_country_aggregate; not_building_level_raster_observation",
+        "very_low_buildings": 232804,
+        "very_low_share_percent": 100.0,
+        "low_or_higher_buildings": 0,
+        "low_or_higher_share_percent": 0.0,
+        "very_low_boundary_clipped_footprint_m2": 104832466.08462855,
+        "very_low_footprint_share_percent": 100.0,
+        "numeric_wind_speed_ms": null,
+        "limitation": "WSF built-up area and Overture buildings are different populations. WSF preprocessing has not been recovered. This scenario is not a direct wind measurement or a validated building hazard map."
+      }
+    },
+    "1000": {
+      "observed_wsf_reference": {
+        "country": "SGP",
+        "return_period_years": 1000,
+        "scenario": "2020",
+        "start_date": "2025-07-01",
+        "end_date": "2025-12-31",
+        "level": 0,
+        "label": "Very Low",
+        "description": "<18 m/s",
+        "builtup_area_in_class_km2": 200.32052759391757,
+        "total_builtup_area_km2": 200.32052759391757,
+        "percent_of_wsf_builtup": 100.0,
+        "dated_reference_records_checked": 20,
+        "all_dates_uniform_very_low": true
+      },
+      "original_storm_extent_check": {
+        "bounds": [
+          100.05,
+          4.950000000000003,
+          180.15,
+          59.95
+        ],
+        "nodata": null,
+        "sha256": "4be74b2868d186212d5cab0ea0d7bd5734d2cd5c7199e4fff880f8202bea5369",
+        "all_selected_points_south_of_raster": true
+      },
+      "strict_storm_valid_wind_buildings": 0,
+      "strict_storm_numeric_wind_ms": null,
+      "conditional_transfer_to_overture": {
+        "assumption": "Apply WSF's uniform Singapore built-up class to the selected Singapore Overture inventory.",
+        "evidence_status": "inferred_from_country_aggregate; not_building_level_raster_observation",
+        "very_low_buildings": 232804,
+        "very_low_share_percent": 100.0,
+        "low_or_higher_buildings": 0,
+        "low_or_higher_share_percent": 0.0,
+        "very_low_boundary_clipped_footprint_m2": 104832466.08462855,
+        "very_low_footprint_share_percent": 100.0,
+        "numeric_wind_speed_ms": null,
+        "limitation": "WSF built-up area and Overture buildings are different populations. WSF preprocessing has not been recovered. This scenario is not a direct wind measurement or a validated building hazard map."
+      }
+    }
+  },
+  "interpretation": "WSF has an actual country-wide Very Low classification for Singapore. Our raw STORM wind-coverage diagnostic cannot negate that classification. The WSF-consistent building scenario is available with explicit aggregate-to-building transfer uncertainty; original numeric wind remains unavailable."
+}

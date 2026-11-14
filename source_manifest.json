@@ -1,0 +1,30 @@
+{
+  "name": "Mapped building exposure to modelled tropical cyclone wind",
+  "prospective_id": "pi-d9b8a908d0092d2322668768365e45bee7ac5d7934acf79c4f37482db8be233e",
+  "forge_session_id": "0b37d2b3-cda2-4ccf-a3e8-3188f42ed07f",
+  "status": "needs_review",
+  "implementation_repository": "https://github.com/jianzbit/indicator-cyclone-wind-exposure",
+  "visibility": "private",
+  "integration_status": "personal_private_staging_pending_review",
+  "bit_repository_created": false,
+  "bit_repository_contains_pilot": false,
+  "computation_complete": true,
+  "global_run_started": false,
+  "raw_data_redistributed": false,
+  "scientific_validation": "not_established",
+  "numeric_local_wind_available": false,
+  "observed_wsf_country_class": "Very Low (<18 m/s), 100% of built-up area, baseline 2020, RP10/RP100/RP1000",
+  "overture_class_transfer": "explicit conditional inference scenario; not an observed building-level raster class",
+  "wsf_preprocessing_reproduced": false,
+  "data_lock": "config/singapore.json",
+  "wind_diagnostic": "results/singapore_results.json",
+  "wsf_comparison": "results/wsf_reference_comparison.json",
+  "method_card": "docs/INDICATOR_CARD.md",
+  "licensing": {
+    "original_storm": "CC0 reported by original-derived dataset documentation; original API license metadata retained locally.",
+    "zenodo_derivative": "Zenodo API metadata license id cc-pddc; record description attributes original STORM inputs as CC0.",
+    "overture_buildings": "ODbL; retain Overture and upstream attribution.",
+    "study_boundary": "ODbL 1.0 per pinned geoBoundaries metadata.",
+    "wsf_api": "Publicly accessible reference observations; redistribution and production terms not established by this pilot."
+  }
+}

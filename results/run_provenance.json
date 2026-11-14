@@ -1,0 +1,39 @@
+{
+  "run_utc": "2026-11-14T07:31:51.730076+00:00",
+  "config_sha256": "e3d9db01f1c3ec324c6e64dcaffabef790107c54fa9748d776d6956c8ff6741c",
+  "analysis_code_sha256": "ee0569ea6291cddf0df76e6209993c19c161dda11f90c35db88e237795238a36",
+  "acquisition_code_sha256": "f5aef1f4fa568a2f7ae62b08f7db80e486b12e579f65dc5b1d022e266910e366",
+  "source_sha256": {
+    "4tu_api.json": "b01ae89cb5f232c6a48f4a2904da125398c8ec14080c7b27a2fd00abee0dd79e",
+    "4tu_article_v4.json": "9b08583dfbf90d162d93e8e1b06f501fc4674320ef07653d5a3c29adc18f0c55",
+    "4tu_datacite.json": "f32a796ec643997e756a8469f4af95c9dfcbca714b0547700105736467b76e14",
+    "4tu_page.html": "41179b1e317d28ef46d94381689bc6905c45b0027b5748ae0b5cbe714d779eab",
+    "STORM.smk": "ebbe83e6f2b3e22e7c955f56972b58b7bd2b98a316dbc06f18dc7f9f4e77299d",
+    "STORM_FIXED_RETURN_PERIODS_constant_1000_YR_RP.tif": "bb259033b89badd5deb6b30d4afd1c0fdb0cc70d0b53578e179b102770862f1e",
+    "STORM_FIXED_RETURN_PERIODS_constant_100_YR_RP.tif": "7efe702e959abddb744b9d2a8531e9274f82e2d938a0cc6af05f14f3c765991e",
+    "STORM_FIXED_RETURN_PERIODS_constant_10_YR_RP.tif": "7f9ac95e45cf772a555c06c6c325dbd96a7a3458837bffda29b8fbd85c7a5fa1",
+    "STORM_original_README.txt": "e34d6574fb7def5361c5de3e83ccdb1937a4bc7a77c2c845e43900efbdd5b8ea",
+    "overture_collections.parquet": "9c8547707a30b1a733ba8dceea6f001c1ddfc66696960807d3d6af532c52c428",
+    "sgp_boundary.geojson": "d347c753ec38568609f9414da6b85ec46d2a776d1a3c99b9634822735a335c38",
+    "sgp_buildings_bbox.parquet": "e589b4dd6204028b3cd9c2439820f7af7e4c6527c8fe6baa24a3c15226777cc6",
+    "storm_wind_paper.xml": "f6cda9bd18255ec85c45b57f7ca1ba021d4f4cc0d78ebd5aaf23c9b2892f25c6",
+    "wsf_hazard_metadata.json": "5796789b7cbd976e7ea7a7c204e9c6548b1a79f070c4f5968af0af7d964cacc7",
+    "wsf_map.html": "b6f350c83315df3184a979110ac28a016c5425a6f926aa76306bb8a5054fa415",
+    "wsf_menu.json": "bc9ba84bb3ab58de7973b135915159cd8dec3d4db945d4ff7a60a95ec27ca64c",
+    "wsf_sgp_cyclone_statistics.json": "5f9fa87e171445eebd705e2ba22b8f820272d65b1f5e08900f0a332f1a396551",
+    "wsf_value.json": "3c0e8ba138c46fc95377a2f67c961f5617601f6b7c9d596e5355b8aa82abe32c",
+    "zenodo_record_10931452.json": "3a5ff8d2586139388d2d094a32b4045a91aebcd38b9402594c27060550f7eea7"
+  },
+  "logical_inventory_sha256": "d97458c0a315169c0be8f5c63ff1b77ee8769a0326f43cb185cfcac7f447b647",
+  "versions": {
+    "numpy": "2.5.4",
+    "pyarrow": "26.0.1",
+    "rasterio": "1.5.2",
+    "shapely": "2.2.0",
+    "pyproj": "3.8.0",
+    "requests": "2.34.2",
+    "remotezip": "0.12.6"
+  },
+  "raw_data_redistributed": false,
+  "scientific_validation": "not_established"
+}

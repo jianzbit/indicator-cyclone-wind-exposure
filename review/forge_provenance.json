@@ -1,0 +1,13 @@
+{
+  "prospective_id": "pi-d9b8a908d0092d2322668768365e45bee7ac5d7934acf79c4f37482db8be233e",
+  "status": "needs_review",
+  "session_id": "0b37d2b3-cda2-4ccf-a3e8-3188f42ed07f",
+  "wsf_source_evidence_id": "4e6cff19-254b-491d-b491-42e204d0052a",
+  "pilot_method_and_result_artifact_id": "d551c029-bd58-4c99-a37b-fca16321f423",
+  "repository": "jianzbit/indicator-cyclone-wind-exposure",
+  "consultation_status": "unavailable_personal_repository_untracked",
+  "consultation_error": "Repository is not in Forge's tracked repository registry",
+  "challenge_issued": false,
+  "forge_code_approval": false,
+  "bit_integration": "deferred_pending_review_and_future_tracked_repository_consultation"
+}

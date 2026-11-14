@@ -1,0 +1,12 @@
+{
+  "tests": "6 passed",
+  "command": ".venv/bin/python -m pytest -q",
+  "raw_point_coverage_percent": {
+    "10": 0.0,
+    "100": 0.0,
+    "1000": 0.0
+  },
+  "independent_sampler_all_buildings_match": true,
+  "observed_wsf_reference_very_low_percent": 100.0,
+  "country_class_transfer_scientific_validation": "not_established"
+}
