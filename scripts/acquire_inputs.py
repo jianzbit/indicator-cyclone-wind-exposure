@@ -39,11 +39,13 @@ def verify_partitions(lock, raw):
     return {"matching_partition_count": len(matches), "all_matching_partitions_selected": True}
 
 
-def acquire(reuse_data=None):
+def acquire(reuse_data=None, inventory_only=False):
     lock = json.loads((ROOT / "config/singapore.json").read_text())
     raw = ROOT / "data/raw"
     raw.mkdir(parents=True, exist_ok=True)
     for name, item in lock["static_inputs"].items():
+        if inventory_only and name not in {"sgp_boundary.geojson", "overture_collections.parquet"}:
+            continue
         target = raw / name
         target.parent.mkdir(parents=True, exist_ok=True)
         if not target.exists() and reuse_data and (reuse_data / name).exists():
@@ -82,6 +84,9 @@ def acquire(reuse_data=None):
         # Re-extraction can change parquet encodings; analysis also checks a
         # canonical digest over the selected logical columns.
         print("Parquet byte encoding differs; logical inventory must match at analysis.", flush=True)
+
+    if inventory_only:
+        return
 
     metadata_url = "https://zenodo.org/api/records/10931452"
     response = requests.get(metadata_url, timeout=60)

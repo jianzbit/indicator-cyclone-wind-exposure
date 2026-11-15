@@ -118,7 +118,7 @@ def inventory(table):
     }
 
 
-def area_overlap(dataset, clipped, thresholds):
+def area_overlap(dataset, clipped, thresholds, threshold_field="wind_threshold_ms"):
     """Intersect native cells with boundary-clipped footprints in equal-area CRS."""
     if dataset.crs != rasterio.crs.CRS.from_epsg(4326) or dataset.transform.b or dataset.transform.d:
         raise ValueError("Footprint overlay requires the pinned north-up WGS84 grid")
@@ -170,7 +170,7 @@ def area_overlap(dataset, clipped, thresholds):
     unknown_area = max(0.0, total_area - valid_area)
     entries = []
     for j, threshold in enumerate(thresholds):
-        entries.append({"wind_threshold_ms": threshold, "known_exposed_footprint_m2": float(exposed[j]),
+        entries.append({threshold_field: threshold, "known_exposed_footprint_m2": float(exposed[j]),
                         "exposed_area_percent_valid": 100 * float(exposed[j]) / valid_area if valid_area else None,
                         "all_mapped_area_lower_percent": 100 * float(exposed[j]) / total_area if total_area else None,
                         "all_mapped_area_upper_percent": 100 * (float(exposed[j]) + unknown_area) / total_area if total_area else None,

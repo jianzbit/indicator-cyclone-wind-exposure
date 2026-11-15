@@ -31,5 +31,29 @@
     "new_raster_acquired": false,
     "building_exposure_run": false,
     "licence_discrepancy": "EnergyData CC-BY-4.0 versus HDX noncommercial scientific-use terms remains unresolved"
+  },
+  "gar15_followup": {
+    "session_id": "5c9c8064-711d-4f22-96af-31f67969c69b",
+    "evidence_id": "0c98ebef-943c-404b-b357-a8d9277fea31",
+    "artifact_ids": [
+      "58dfe876-e9a2-456a-83f8-492f8391bd18",
+      "655b41ca-1da6-43f6-809b-df9a2be982fd"
+    ],
+    "finding_id": "92f46611-bac1-4a6f-85ab-9a8ebb8713bb",
+    "source_datum_status": "confirmed_original_UNDRR_metadata_GCS_WGS_1984_all_five_return_periods",
+    "exact_original_GRD_byte_controls": [
+      50,
+      100
+    ],
+    "fixture_and_legacy_tests_passed": 13,
+    "building_exposure_run": false,
+    "normalised_source_raster_created": false,
+    "execution_status": "held_at_user_request",
+    "forge_session_finish_status": "blocked",
+    "finish_reason": "Research completed and source datum resolved; actual overlay held by the latest user instruction not to run yet",
+    "private_repository_confirmed": true,
+    "scientific_validation": "not_established",
+    "bit_shared_repository_changed": false,
+    "country_class_transfer": false
   }
 }

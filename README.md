@@ -2,29 +2,39 @@
 
 This new indicator remains a **needs-review research candidate** in the personal **private** repository [jianzbit/indicator-cyclone-wind-exposure](https://github.com/jianzbit/indicator-cyclone-wind-exposure). No BIT repository has been created, populated or merged by this work.
 
-## Current Singapore status
+## Current Singapore status — original CRS verified, execution held
 
-**Building hazard classifications are not computed.** The previous country-to-building class-transfer scenario has been withdrawn at the user's request. Its code and current aggregate outputs have been removed; local per-building scenario assignments are archived outside the active output directory.
+**The selected source is now HDX GAR15. No GAR15 building overlay has been run.** The user's latest instruction is to continue original-coordinate-system research and not run yet. `config/singapore_gar15.json` therefore keeps `execution_hold: true`; the runner stops before reading buildings or creating results. There is no working-datum override.
 
-The selected 2016 land boundary contains 232,804 mapped Overture building features from release 2026-10-21.0. This remains an inventory count, not a count of buildings in a cyclone hazard class.
+The [original UNDRR download page](https://risk.preventionweb.net/) explicitly declares **GCS_WGS_1984** in the Info panels for all five cyclone return periods. Node bounds match the HDX headers exactly. The original UNDRR and HDX RP50/RP100 unpacked grids also have identical SHA-256 hashes. See [the original-CRS evidence](review/GAR15_ORIGINAL_CRS.json) and [method verification](review/GAR15_METHOD_VERIFICATION.md).
 
-| Separate evidence | Current result |
+| Verified source property | GAR15 interpretation |
 | --- | --- |
-| WSF's own Singapore built-up-area statistic | 100% Very Low (<18 m/s), baseline 2020, RP10/100/1000 |
-| Building hazard classes or class shares from that country statistic | Not generated |
-| Previously selected STORM wind comparator | No valid numeric wind in the selected Singapore frame |
-| Identity of that comparator as WSF's exact input | Unconfirmed |
-| WSF's actual preprocessing and continuous numeric class boundaries | Unconfirmed |
+| Geographic reference | WGS84 / EPSG:4326, declared by original publisher metadata; untagged in the Surfer file |
+| Wind intensity | Peak 3-second gust at 10 m, km/h; divide by 3.6 for m/s gusts |
+| Return periods | 50, 100, 250, 500, 1000 years |
+| Native support | 0.2713213349 degrees, approximately 30 km near Singapore |
+| Proposed screening bins | Each RP independently: valid gust <80; >=80 km/h; unknown retained |
+| Building assignment | Each footprint's representative point to its own native cell; exact footprint/cell area overlap separately |
 
-A new source check found that the website links [STORM synthetic cyclone tracks v4](https://doi.org/10.4121/12706085.v4). The previously selected [fixed-return-period wind product](https://doi.org/10.4121/12705164.v4) is a separate product. This establishes source lineage but does not identify WSF's exact wind raster. The tracker-only public download, metadata labels and country statistics do not disclose its treatment of outside-domain cells, NoData, resampling or numeric boundary inclusivity.
+The 80 km/h threshold comes from GFDRR's cyclone-specific methodology. The binary screening bins are not WSF classes or damage probabilities. The workflow never takes a country-level class as building hazard input and never treats masked NoData as low wind.
 
-See the [processing investigation](review/WSF_PROCESSING_AUDIT.md), [machine-readable evidence ledger](review/wsf_processing_evidence.json) and [Singapore status report](results/SINGAPORE_PILOT.md). Building exposure will be updated only after the spatial hazard input and applicable processing rules are confirmed. Country totals cannot supply building-level classes.
+Source archives, a native Surfer decoder, independent sampling checks and the paused overlay pipeline are prepared. The frozen Overture 2026-10-21.0 inventory contains 232,804 selected features inside the 2016 study boundary; this is an inventory count. Coarse wind support is retained. The source supports broad research screening, with no structural vulnerability or damage/loss estimate.
 
-The continued public-source audit checked nine publicly listed WSF layer-table versions and the current cyclone statistics file's schema. Those expose precomputed class areas, with no wind-input object or mask/classification specification. Both baseline and RCP8.5 2050 country observations remain separate from buildings. The user requested public-source research only; no external inquiry is being sent.
+## Prepared GAR15 workflow
 
-The user's candidate links are compared in [Cyclone data options](review/CYCLONE_DATA_OPTIONS.md). HDX GAR15 has nonzero Singapore raster samples, at approximately 30 km support, and uses a different gust convention from STORM. Zenodo is the existing masked-zero comparator; Climate Data Factory describes an assembly of the same STORM inputs. EnergyData references the GAR15 model family, but its tested GeoNode links currently return unrelated HTML, with no raster acquired; its catalogue licence also differs from HDX's terms. No alternative source has been adopted as a WSF reproduction or assigned to buildings.
+```bash
+.venv/bin/python scripts/acquire_gar15.py --hazard-only
+.venv/bin/python -m pytest -q
+```
 
-![Inventory and separate WSF country reference](results/singapore_coverage.png)
+Acquisition downloads and hashes the five hazard archives only; it does not overlay buildings. Without `--hazard-only`, it also verifies/acquires the frozen inventory inputs. `scripts/run_gar15_singapore.py` and `scripts/plot_gar15_singapore.py` are prepared for a later resumed run. The current execution hold must remain in place until the user resumes. No `results/gar15/` output is claimed. Source facts and fixture checks are not wind-model validation.
+
+## Separate WSF and earlier STORM investigation
+
+WSF reports 100% of Singapore built-up area in Very Low (<18 m/s). This is a country reference only. WSF's exact wind raster, mask handling and continuous class boundaries remain unresolved. Its homepage links STORM synthetic tracks v4, while the previously investigated fixed-return-period wind comparator is a separate product. That comparator lacks valid Singapore support; the legacy results below preserve that finding. The independent GAR15 choice does not reproduce WSF preprocessing.
+
+The country-to-building transfer was withdrawn; no such classification is active. [WSF processing audit](review/WSF_PROCESSING_AUDIT.md), [public-source comparison](review/CYCLONE_DATA_OPTIONS.md) and [EnergyData link checks](review/ENERGYDATA_RESOURCE_CHECK.json) preserve those earlier investigations. The user's public-source-only instruction remains in force; no external inquiry was sent.
 
 ## Reproduce the available diagnostics
 
