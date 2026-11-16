@@ -84,5 +84,30 @@
     "country_class_transfer": false,
     "consultation_status": "unavailable_personal_repository_untracked",
     "challenge_issued": false
+  },
+  "global_aws_preparation": {
+    "session_id": "1006b45d-dd45-429f-a49a-32e53e2414d2",
+    "code_snapshot_commit": "58a44cd650222da4887f8df01c862a159cc5bd06",
+    "experiment_id": "aa86d7aa-2d51-47b6-9353-8ba535a84f98",
+    "finding_id": "36d084dc-84a0-4160-8c71-04af85a1bc71",
+    "artifact_ids": [
+      "79f0ff80-058a-4f75-8193-2f4baf4c8710",
+      "78af66dc-fd18-44ef-8244-3537a7309c4e",
+      "be12af89-fbab-4ab8-88f8-db24b793fa9e",
+      "1edcd337-2af7-48e7-a176-f9ca62ca9787",
+      "e0aa19e9-1b90-4cb8-ad7e-a1fa6b7b8fc4",
+      "49422ab0-5dc2-45f6-b694-266a42318487"
+    ],
+    "scope": "Local preparation, frozen global inventory and Singapore parity only",
+    "expected_source_features": 2533842612,
+    "global_content_processing_complete": false,
+    "paid_AWS_compute_launched": false,
+    "AWS_resources_created": false,
+    "budget_confirmation": "requested; no accepted spending amount yet",
+    "requested_first_run_budget_usd": 30,
+    "ongoing_storage_upper_scenario_usd_per_month": 17,
+    "tests_passed": 23,
+    "registry_consultation": "personal repository untracked; no challenge or Forge code approval",
+    "no_BIT_shared_changes": true
   }
 }
