@@ -30,9 +30,12 @@ def plot():
     norm=Normalize(0,80);cmap=plt.get_cmap("YlOrRd")
     spacing=stats[-1]["raster"]["resolution_degrees"][0]
     for cell in cells:
-        x,y,value=[float(cell[k]) for k in ["longitude","latitude","gust_kmh"]]
+        x,y=[float(cell[k]) for k in ["longitude","latitude"]]
+        valid=cell["valid"].lower()=="true"
+        color=cmap(norm(float(cell["gust_kmh"]))) if valid else "#d1d5db"
         ax.add_patch(Rectangle((x-spacing/2,y-spacing/2),spacing,spacing,
-                              facecolor=cmap(norm(value)),edgecolor="#64748b",lw=1.1))
+                              facecolor=color,edgecolor="#64748b",lw=1.1,
+                              hatch=None if valid else "///"))
     boundary=shapely.union_all([shape(f["geometry"]) for f in json.loads(
         (ROOT/"data/raw/sgp_boundary.geojson").read_text())["features"]])
     for polygon in shapely.get_parts(boundary):

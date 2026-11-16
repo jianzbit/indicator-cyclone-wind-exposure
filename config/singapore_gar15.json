@@ -124,6 +124,6 @@
   "country_statistics_used_as_hazard_input": false,
   "wsf_reproduction": false,
   "source_datum_confirmed": true,
-  "execution_hold": true,
-  "execution_hold_reason": "User instructed: 继续查原始坐标系，暂不跑. Investigation has now confirmed original metadata, but the overlay remains paused pending a user resume instruction."
+  "execution_hold": false,
+  "execution_hold_reason": "User explicitly resumed the Singapore native-grid GAR15 / Overture pilot on2026-11-15. Preserve NoData, use each building native cell, write only jianzbit personal private repository."
 }

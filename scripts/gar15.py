@@ -69,6 +69,9 @@ def gust_summary(values, status, threshold_kmh=80.0):
     hits = int((classes == "at_or_above_threshold").sum())
     return {
         "mapped_buildings": n, "valid_buildings": known, "unknown_buildings": n-known,
+        "unknown_reasons": {str(reason):int(np.count_nonzero((status == reason) & ~valid))
+                            for reason in np.unique(np.asarray(status)[~valid])},
+        "valid_numeric_zero_buildings": int(np.count_nonzero(valid & (values == 0))),
         "coverage_percent": 100*known/n if n else None,
         "gust_kmh_min": float(values[valid].min()) if known else None,
         "gust_kmh_max": float(values[valid].max()) if known else None,

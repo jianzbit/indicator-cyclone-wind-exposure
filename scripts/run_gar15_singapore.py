@@ -109,7 +109,8 @@ def run(root=ROOT):
             values, status, rows, cols = sample_points(dataset, points)
             classes = screen_gust(values, status, config["threshold_kmh"])
             direct, inside = independent_node_sample(root/"data/raw/gar15"/item["member"], xy[:,0], xy[:,1])
-            if not inside.all() or not np.allclose(values, direct, rtol=0, atol=0, equal_nan=True):
+            assigned_inside = (rows >= 0) & (cols >= 0)
+            if not np.array_equal(inside, assigned_inside) or not np.allclose(values, direct, rtol=0, atol=0, equal_nan=True):
                 raise AssertionError("Raw Surfer sampler disagrees with the georeferenced grid")
             validation["independent_raw_node_sampling"][str(rp)] = {"all_buildings_match": True, "checked": len(points)}
             original = root/"data/raw/gar15"/item["member"]
@@ -152,7 +153,7 @@ def run(root=ROOT):
             columns[f"rp{rp}_screening_class"] = classes.tolist()
             columns[f"rp{rp}_source_row"] = rows
             columns[f"rp{rp}_source_col"] = cols
-            expected_values.append(values)
+            expected_values.append(np.where(classes != "unknown", values, np.nan))
             shifts = []
             for dx, dy in [(0.001,0),(-0.001,0),(0,0.001),(0,-0.001)]:
                 shifted = shapely.points(xy[:,0]+dx, xy[:,1]+dy)
@@ -175,7 +176,11 @@ def run(root=ROOT):
     decreases = int(np.count_nonzero(np.any(np.diff(data,axis=0) < -1e-5,axis=0)))
     if decreases:
         raise AssertionError(f"Return levels decrease at {decreases} building locations")
-    validation["return_level_monotonicity"] = {"buildings_checked":len(points),"violations":decreases}
+    valid_pairs = np.isfinite(data[:-1]) & np.isfinite(data[1:])
+    validation["return_level_monotonicity"] = {
+        "buildings_checked":len(points),"violations":decreases,
+        "valid_adjacent_return_period_pairs":int(valid_pairs.sum()),
+        "unknown_pairs_excluded":int(valid_pairs.size-valid_pairs.sum())}
     assignment = pa.table(columns)
     pq.write_table(assignment, out/"singapore_building_exposure.parquet", compression="zstd")
     import csv
