@@ -1,6 +1,6 @@
 # Mapped building exposure to modelled tropical cyclone gusts
 
-BIT-INDICATOR-CARD v1 · GAR15 research candidate v0.2 · 2026-11-15 · owner: Jian Zheng
+BIT-INDICATOR-CARD v1 · GAR15 research candidate v0.2 · 2026-11-16 · owner: Jian Zheng
 
 Forge prospective lead: `pi-d9b8a908d0092d2322668768365e45bee7ac5d7934acf79c4f37482db8be233e`. Scientific adoption remains pending. Personal private staging: `jianzbit/indicator-cyclone-wind-exposure`. No BIT shared repository changes.
 
@@ -8,7 +8,7 @@ Forge prospective lead: `pi-d9b8a908d0092d2322668768365e45bee7ac5d7934acf79c4f37
 
 Screen mapped building stock against GAR15 tropical-cyclone gust return levels. Atomic units are unique Overture building polygons and representative points; hazard support remains the native approximately 30 km grid. Singapore is the selected pilot boundary. This is broad research screening to identify where finer data are needed, without local planning or engineering claims.
 
-**Execution is held at the user's request.** Original CRS research is complete. The prepared pipeline has not generated GAR15 building assignments or exposure results. A source check and artificial-grid test are not a completed pilot or scientific validation.
+**The user resumed execution and the Singapore pilot is computed.** All 232,804 selected buildings have valid positive GAR15 gust values at all five return periods, with zero unknown assignments. Each building's native-cell value is retained; all are below80 km/h. Original CRS verification, computational checks and the saved-output audit are complete. Independent wind-model validation and scientific adoption remain pending.
 
 ## 2. Data and support
 
@@ -16,7 +16,7 @@ HDX's UNDRR GAR15/CAPRA Surfer 6 binary grids provide RP50/100/250/500/1000. Coo
 
 The original CIMNE–INGENIAR method defines 3-second gusts at 10 m; GFDRR states km/h. No gust-to-sustained-wind conversion is made. GAR 2015 is a model vintage, not observed 2026 weather or a CMIP6 projection.
 
-Overture release 2026-10-21.0, type=building only: 284,995 unique bbox records; 232,804 selected representative points in the pinned 2016 geoBoundaries Singapore boundary (SGP-ADM0-21272760, commit9469f09). Those counts describe the existing inventory only. Later reclamation and source completeness remain limitations. Overture and boundary attribution follow ODbL.
+Overture release 2026-10-21.0, type=building only: 284,995 unique bbox records; 232,804 selected representative points in the pinned 2016 geoBoundaries Singapore boundary (SGP-ADM0-21272760, commit9469f09). The selected inventory is the denominator of the computed pilot. Later reclamation and source completeness remain limitations. Overture and boundary attribution follow ODbL.
 
 ## 3. Missingness and class semantics
 
@@ -42,16 +42,16 @@ For each RP, report valid/unknown coverage, raw gust summary, counts and conditi
 
 ## 8. Checks and uncertainty
 
-Executed source checks: five HDX archive/member hashes and identical native headers; original publisher CRS for all five layers; two original UNDRR GRD identity controls. Executed artificial-grid tests cover south-first row orientation, node centres and half-cell edges, 80 km/h equality, missingness, unknown denominators, different adjacent buildings receiving different local classes, and the execution hold.
+Executed source checks: five HDX archive/member hashes and identical native headers; original publisher CRS for all five layers; two original UNDRR GRD identity controls. Thirteen fixture/legacy tests passed. Executed artificial-grid tests cover south-first row orientation, node centres and half-cell edges, 80 km/h equality, missingness, unknown denominators, different adjacent buildings receiving different local classes, and the execution hold.
 
-Prepared but **not executed on the GAR15 Singapore building frame**: independent raw-node sampling for each building, optional original-GDAL comparison, centroid and coordinate-shift sensitivity, exact footprint accounting, return-level monotonicity and a positive source-pixel control. No model is fitted and no independent wind-model validation is claimed. Source vintage, approximately 30 km support, inventory completeness and historical boundary limit interpretation.
+Executed on the complete selected building frame: independent raw-node sampling at all five periods, full original-GDAL matrix/transform comparisons, centroid and coordinate-shift sensitivity, exact footprint accounting, return-level monotonicity and positive source-pixel controls. A separate saved-output audit matches original Overture IDs/representative points, raw GDAL values/masks and source-cell indices. Global masks and values are preserved. Building points occupy five native cells. Centroids change17 numeric assignments per period; +/-0.001-degree shifts change875–1230, with no80 km/h class change. There are zero monotonicity violations over931216 valid adjacent-period pairs. Projected split-area sums differ from the unsplit total by0.00190m², within declared numerical tolerance. No model is fitted and no independent wind-model validation is claimed. Source vintage, approximately 30 km support, inventory completeness and historical boundary limit interpretation.
 
 ## 9. Presentation and supported use
 
-A future resumed run may show native wind cells with Overture geometries and per-RP gust summaries. It must retain resolution, unknown coverage, unit/averaging convention and source provenance. No GAR15 exposure plot exists yet. The earlier country-to-building scenario is withdrawn. Legacy comparator outputs remain unchanged and labelled separately.
+The [computed pilot report](../results/gar15/SINGAPORE_PILOT.md) includes a native wind-cell map, Overture building locations and per-RP gust summaries. Results retain resolution, unknown coverage, unit/averaging convention and source provenance. Gust ranges are1.87–2.60,6.02–7.61,16.90–19.44,28.36–31.77 and43.47–47.52km/h for RP50/100/250/500/1000. All80km/h threshold counts are0; this is not a zero-risk or damage-probability estimate. The earlier country-to-building scenario is withdrawn. Legacy comparator outputs remain unchanged and labelled separately.
 
 ## 10. Other indicators and next decisions
 
-This is a new cyclone-wind exposure candidate, complementary to flood, heat, wildfire and landslide work. It excludes cyclone rainfall, storm surge, physical vulnerability, loss and damage probability. The next authorized step is preserving source verification and prepared code; actual overlay stays paused until the user resumes. Wider rollout and BIT integration require later review.
+This is a new cyclone-wind exposure candidate, complementary to flood, heat, wildfire and landslide work. It excludes cyclone rainfall, storm surge, physical vulnerability, loss and damage probability. The authorized Singapore native-grid overlay is complete and retained in personal private staging. Wider rollout, scientific adoption and BIT integration require later review.
 
 The full [GAR15 method verification](../review/GAR15_METHOD_VERIFICATION.md), [source lock](../config/singapore_gar15.json) and [legacy WSF audit](../review/WSF_PROCESSING_AUDIT.md) retain the respective evidence. The pre-GAR15 card remains in git history at commit58cef0c06b3c097f31bf2a20a65122d20c411f30.

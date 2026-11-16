@@ -55,5 +55,34 @@
     "scientific_validation": "not_established",
     "bit_shared_repository_changed": false,
     "country_class_transfer": false
+  },
+  "gar15_executed_pilot": {
+    "session_id": "43c60bde-afb1-48f3-aee8-ee119d2a824d",
+    "experiment_id": "55a07239-d614-48e2-9992-c0cdf3734288",
+    "finding_id": "dc492f22-b287-4863-b3a4-6eff31bc29d1",
+    "artifact_ids": [
+      "9f902e1d-572c-464c-abca-99aad9ebdfa0",
+      "9a8667e4-89bd-4722-8238-a62abcbad8e5",
+      "fca44f1c-ea48-4890-81c1-a8a94a7c5fa7",
+      "373d2599-8bb5-4095-bfc0-06db09c6d0ef",
+      "ede0605f-386b-4fa1-8879-f6c16d662512",
+      "c365a4ba-ccc8-4794-bd1e-c574d3e5743f"
+    ],
+    "code_commit_executed": "c7b0bddbc867bee30241eac5287d0ef0e8b75bdf",
+    "run_at_utc": "2026-11-16T05:02:10.338816+00:00",
+    "actual_run_status": "completed",
+    "mapped_buildings": 232804,
+    "valid_native_cells_with_building_points": 5,
+    "unknown_buildings_each_period": 0,
+    "at_or_above80kmh_each_period": 0,
+    "independent_saved_output_audit": "all five periods passed",
+    "fixture_legacy_tests_passed": 13,
+    "scientific_validation": "not_established",
+    "research_review_status": "pending",
+    "private_repository_confirmed": true,
+    "bit_shared_repository_changed": false,
+    "country_class_transfer": false,
+    "consultation_status": "unavailable_personal_repository_untracked",
+    "challenge_issued": false
   }
 }

@@ -1,0 +1,80 @@
+{
+  "method": "Original GDAL GSBG reader, separate saved-output audit",
+  "buildings": 232804,
+  "unique_ids_and_original_overture_geometry_match": true,
+  "country_classification_read": false,
+  "return_periods": {
+    "50": {
+      "all_buildings_match_original_GDAL_values_masks_classes_and_cell_indices": true,
+      "source_global_nodata_pixels": 0,
+      "source_global_valid_pixels": 562648,
+      "source_global_valid_zero_pixels": 180160,
+      "normalised_grid_values_transform_and_masks_identical": true,
+      "unknown_buildings": 0,
+      "unknown_values_are_null": true,
+      "native_cells_with_building_points": 5,
+      "area_sum_minus_total_m2": 0.0019005835056304932,
+      "area_accounting_tolerance": "rtol1e-10 plus atol0.01 m2 for projected polygon sums",
+      "footprint_area_accounting_passed": true
+    },
+    "100": {
+      "all_buildings_match_original_GDAL_values_masks_classes_and_cell_indices": true,
+      "source_global_nodata_pixels": 0,
+      "source_global_valid_pixels": 562648,
+      "source_global_valid_zero_pixels": 180160,
+      "normalised_grid_values_transform_and_masks_identical": true,
+      "unknown_buildings": 0,
+      "unknown_values_are_null": true,
+      "native_cells_with_building_points": 5,
+      "area_sum_minus_total_m2": 0.0019005835056304932,
+      "area_accounting_tolerance": "rtol1e-10 plus atol0.01 m2 for projected polygon sums",
+      "footprint_area_accounting_passed": true
+    },
+    "250": {
+      "all_buildings_match_original_GDAL_values_masks_classes_and_cell_indices": true,
+      "source_global_nodata_pixels": 0,
+      "source_global_valid_pixels": 562648,
+      "source_global_valid_zero_pixels": 180160,
+      "normalised_grid_values_transform_and_masks_identical": true,
+      "unknown_buildings": 0,
+      "unknown_values_are_null": true,
+      "native_cells_with_building_points": 5,
+      "area_sum_minus_total_m2": 0.0019005835056304932,
+      "area_accounting_tolerance": "rtol1e-10 plus atol0.01 m2 for projected polygon sums",
+      "footprint_area_accounting_passed": true
+    },
+    "500": {
+      "all_buildings_match_original_GDAL_values_masks_classes_and_cell_indices": true,
+      "source_global_nodata_pixels": 0,
+      "source_global_valid_pixels": 562648,
+      "source_global_valid_zero_pixels": 180160,
+      "normalised_grid_values_transform_and_masks_identical": true,
+      "unknown_buildings": 0,
+      "unknown_values_are_null": true,
+      "native_cells_with_building_points": 5,
+      "area_sum_minus_total_m2": 0.0019005835056304932,
+      "area_accounting_tolerance": "rtol1e-10 plus atol0.01 m2 for projected polygon sums",
+      "footprint_area_accounting_passed": true
+    },
+    "1000": {
+      "all_buildings_match_original_GDAL_values_masks_classes_and_cell_indices": true,
+      "source_global_nodata_pixels": 0,
+      "source_global_valid_pixels": 562648,
+      "source_global_valid_zero_pixels": 180160,
+      "normalised_grid_values_transform_and_masks_identical": true,
+      "unknown_buildings": 0,
+      "unknown_values_are_null": true,
+      "native_cells_with_building_points": 5,
+      "area_sum_minus_total_m2": 0.0019005835056304932,
+      "area_accounting_tolerance": "rtol1e-10 plus atol0.01 m2 for projected polygon sums",
+      "footprint_area_accounting_passed": true
+    }
+  },
+  "assignment_sha256": "e190d7114068b0082c512eef05f05d93302b866c8a3a9c5a905b72e5ac3a9cd4",
+  "audit_script_sha256": "c6e578905eb9a83689bd347107f0f8d9f1d4941f3706c535a9ae0a0b6d966bb5",
+  "code_commit_executed": "c7b0bddbc867bee30241eac5287d0ef0e8b75bdf",
+  "review_sample": {
+    "rows": 10,
+    "selection": "first and last ID in each RP1000 native cell; illustration only"
+  }
+}

@@ -1,0 +1,742 @@
+{
+  "name": "Mapped building exposure to GAR15 tropical cyclone gusts",
+  "status": "research_pilot_computed_pending_review",
+  "country": "SGP",
+  "source": "HDX UNDRR GAR15 / CAPRA",
+  "overture_release": "2026-10-21.0",
+  "study_boundary": {
+    "provider": "geoBoundaries gbOpen",
+    "boundary_id": "SGP-ADM0-21272760",
+    "source": "Urban Redevelopment Authority, derived from ADM3",
+    "year_represented": "2016",
+    "commit": "9469f09",
+    "licence": "ODbL 1.0",
+    "scope_limitation": "Selected historical land boundary; later reclamation and omitted outlying areas limit a present-day all-country interpretation."
+  },
+  "mapped_buildings": 232804,
+  "bbox_records_outside_boundary": 52191,
+  "inventory": {
+    "bbox_source_records": 284995,
+    "unique_records": 284995,
+    "identical_duplicate_rows": 0,
+    "logical_extract_sha256": "d97458c0a315169c0be8f5c63ff1b77ee8769a0326f43cb185cfcac7f447b647",
+    "logical_digest_columns": [
+      "id",
+      "geometry",
+      "sources",
+      "version"
+    ]
+  },
+  "stac_partition_check": {
+    "matching_partition_count": 1,
+    "all_matching_partitions_selected": true
+  },
+  "boundary_clipped_footprint_m2": 104832466.08462855,
+  "country_statistics_used_as_hazard_input": false,
+  "wsf_reproduction": false,
+  "spatial_assignment": "Point-on-surface to native nearest node; exact clipped-footprint cell overlap separately.",
+  "working_crs": "EPSG:4326",
+  "crs_assignment": {
+    "embedded_in_source": false,
+    "axes": "X longitude degrees east, Y latitude degrees north; pyproj transformations use always_xy=True",
+    "source_crs_name": "GCS_WGS_1984",
+    "status": "Confirmed from original UNDRR publisher metadata, all five return-period layers",
+    "basis": [
+      "UNDRR original GAR download page Info panels explicitly declare GCS_WGS_1984 for RP50,100,250,500,1000 and give node bounds exactly matching the HDX headers",
+      "UNDRR and HDX RP50/RP100 unpacked GRD SHA-256 values are identical",
+      "GCS_WGS_1984 resolves to EPSG:4326 using pyproj"
+    ],
+    "evidence": "review/GAR15_ORIGINAL_CRS.json",
+    "native_grid_not_resampled": true,
+    "residual_limitation": "The Surfer file embeds no CRS; attach original publisher declaration without changing native nodes. Approximately30 km model support does not resolve individual-building wind."
+  },
+  "source_datum_confirmed": true,
+  "wind_definition": "GAR15 cyclone peak 3-second gust at 10 m over the surface (CIMNE-INGENIAR 2014a, PDF page42); km/h (GFDRR cyclone methods)",
+  "classification": {
+    "below_threshold": "valid gust <80 km/h",
+    "at_or_above_threshold": "valid gust >=80 km/h",
+    "unknown": "masked, nonfinite, negative or outside raster",
+    "threshold_source": "https://gfdrr.github.io/thinkhazardmethods/#tropical-cyclone-hazard-levels",
+    "scope": "Binary per-return-period gust screening; not WSF intensity classes, Saffir-Simpson categories or damage probability.",
+    "frequency_classification": "Not used: ThinkHazard documentation has contradictory frequency bullets; its summary/table says50/100/1000 but later bullets say10/50/1000."
+  },
+  "scientific_validation": "not_established",
+  "risk_or_damage_probability": "not_estimated",
+  "return_periods": {
+    "50": {
+      "mapped_buildings": 232804,
+      "valid_buildings": 232804,
+      "unknown_buildings": 0,
+      "unknown_reasons": {},
+      "valid_numeric_zero_buildings": 0,
+      "coverage_percent": 100.0,
+      "gust_kmh_min": 1.8657695055007935,
+      "gust_kmh_max": 2.6007916927337646,
+      "gust_kmh_mean": 2.464437213353227,
+      "gust_ms_min": 0.5182693070835537,
+      "gust_ms_max": 0.7224421368704902,
+      "threshold_kmh": 80.0,
+      "threshold_ms": 22.22222222222222,
+      "below_threshold_buildings": 232804,
+      "at_or_above_threshold_buildings": 0,
+      "at_or_above_percent_valid": 0.0,
+      "all_mapped_exposure_lower_percent": 0.0,
+      "all_mapped_exposure_upper_percent": 0.0,
+      "classification": "Native km/h gust >= threshold; no sustained-wind conversion.",
+      "centroid_sensitivity": {
+        "different_gust_assignments": 17,
+        "different_screening_classes": 0,
+        "summary": {
+          "mapped_buildings": 232804,
+          "valid_buildings": 232804,
+          "unknown_buildings": 0,
+          "unknown_reasons": {},
+          "valid_numeric_zero_buildings": 0,
+          "coverage_percent": 100.0,
+          "gust_kmh_min": 1.8657695055007935,
+          "gust_kmh_max": 2.6007916927337646,
+          "gust_kmh_mean": 2.4644402623943638,
+          "gust_ms_min": 0.5182693070835537,
+          "gust_ms_max": 0.7224421368704902,
+          "threshold_kmh": 80.0,
+          "threshold_ms": 22.22222222222222,
+          "below_threshold_buildings": 232804,
+          "at_or_above_threshold_buildings": 0,
+          "at_or_above_percent_valid": 0.0,
+          "all_mapped_exposure_lower_percent": 0.0,
+          "all_mapped_exposure_upper_percent": 0.0,
+          "classification": "Native km/h gust >= threshold; no sustained-wind conversion."
+        }
+      },
+      "exact_footprint_cell_overlap": {
+        "area_crs": "EPSG:6933",
+        "boundary_clipped_footprint_m2": 104832466.08462855,
+        "valid_wind_footprint_m2": 104832466.08652914,
+        "unknown_wind_footprint_m2": 0.0,
+        "area_coverage_percent": 100.00000000181298,
+        "thresholds": [
+          {
+            "gust_threshold_kmh": 80.0,
+            "known_exposed_footprint_m2": 0.0,
+            "exposed_area_percent_valid": 0.0,
+            "all_mapped_area_lower_percent": 0.0,
+            "all_mapped_area_upper_percent": 0.0,
+            "positive_area_building_hits": 0,
+            "unknown_buildings_without_known_hit": 0
+          }
+        ],
+        "native_cells_overlapping_footprints": [
+          {
+            "row": 215,
+            "col": 1045,
+            "source_value": 2.512758493423462,
+            "valid": true,
+            "overlap_buildings": 8079,
+            "overlap_footprint_m2": 5116978.7320303675
+          },
+          {
+            "row": 215,
+            "col": 1046,
+            "source_value": 2.5630733966827393,
+            "valid": true,
+            "overlap_buildings": 168751,
+            "overlap_footprint_m2": 73083393.33056954
+          },
+          {
+            "row": 215,
+            "col": 1047,
+            "source_value": 2.6007916927337646,
+            "valid": true,
+            "overlap_buildings": 21017,
+            "overlap_footprint_m2": 11208528.610844936
+          },
+          {
+            "row": 216,
+            "col": 1045,
+            "source_value": 1.8657695055007935,
+            "valid": true,
+            "overlap_buildings": 5747,
+            "overlap_footprint_m2": 2550541.075636605
+          },
+          {
+            "row": 216,
+            "col": 1046,
+            "source_value": 1.9068933725357056,
+            "valid": true,
+            "overlap_buildings": 29648,
+            "overlap_footprint_m2": 12873024.337447695
+          }
+        ]
+      },
+      "native_cells_with_representative_points": 5,
+      "annual_exceedance_probability_of_return_level": 0.02,
+      "raster": {
+        "working_crs": "EPSG:4326",
+        "resolution_degrees": [
+          0.2713213349009677,
+          0.2713213349009677
+        ],
+        "node_header": {
+          "columns": 1327,
+          "rows": 424,
+          "node_xmin": -180.0,
+          "node_xmax": 179.77209007868316,
+          "node_ymin": -55.0,
+          "node_ymax": 59.768924663109345,
+          "dx": 0.2713213349009677,
+          "dy": 0.2713213349009677,
+          "header_min": 0.0,
+          "header_max": 371.3585911135702,
+          "file_order": "south-to-north rows; west-to-east columns",
+          "embedded_crs": null,
+          "embedded_units": null
+        },
+        "nodata": 1.701410009187828e+38,
+        "source_sha256": "15db685184dfa82d9f0ce4340e805de9826f2773ae35cdd40ba7c4a2ac1e9a72",
+        "normalised_sha256": "6dd9655b204ef01f5141e99dc25d562d08d881748116406a58e138a3b8a474bc",
+        "resampling": "none",
+        "unit": "km/h gust"
+      }
+    },
+    "100": {
+      "mapped_buildings": 232804,
+      "valid_buildings": 232804,
+      "unknown_buildings": 0,
+      "unknown_reasons": {},
+      "valid_numeric_zero_buildings": 0,
+      "coverage_percent": 100.0,
+      "gust_kmh_min": 6.0187458992004395,
+      "gust_kmh_max": 7.611475467681885,
+      "gust_kmh_mean": 7.310194090255292,
+      "gust_ms_min": 1.671873860889011,
+      "gust_ms_max": 2.1142987410227456,
+      "threshold_kmh": 80.0,
+      "threshold_ms": 22.22222222222222,
+      "below_threshold_buildings": 232804,
+      "at_or_above_threshold_buildings": 0,
+      "at_or_above_percent_valid": 0.0,
+      "all_mapped_exposure_lower_percent": 0.0,
+      "all_mapped_exposure_upper_percent": 0.0,
+      "classification": "Native km/h gust >= threshold; no sustained-wind conversion.",
+      "centroid_sensitivity": {
+        "different_gust_assignments": 17,
+        "different_screening_classes": 0,
+        "summary": {
+          "mapped_buildings": 232804,
+          "valid_buildings": 232804,
+          "unknown_buildings": 0,
+          "unknown_reasons": {},
+          "valid_numeric_zero_buildings": 0,
+          "coverage_percent": 100.0,
+          "gust_kmh_min": 6.0187458992004395,
+          "gust_kmh_max": 7.611475467681885,
+          "gust_kmh_mean": 7.310200689432988,
+          "gust_ms_min": 1.671873860889011,
+          "gust_ms_max": 2.1142987410227456,
+          "threshold_kmh": 80.0,
+          "threshold_ms": 22.22222222222222,
+          "below_threshold_buildings": 232804,
+          "at_or_above_threshold_buildings": 0,
+          "at_or_above_percent_valid": 0.0,
+          "all_mapped_exposure_lower_percent": 0.0,
+          "all_mapped_exposure_upper_percent": 0.0,
+          "classification": "Native km/h gust >= threshold; no sustained-wind conversion."
+        }
+      },
+      "exact_footprint_cell_overlap": {
+        "area_crs": "EPSG:6933",
+        "boundary_clipped_footprint_m2": 104832466.08462855,
+        "valid_wind_footprint_m2": 104832466.08652914,
+        "unknown_wind_footprint_m2": 0.0,
+        "area_coverage_percent": 100.00000000181298,
+        "thresholds": [
+          {
+            "gust_threshold_kmh": 80.0,
+            "known_exposed_footprint_m2": 0.0,
+            "exposed_area_percent_valid": 0.0,
+            "all_mapped_area_lower_percent": 0.0,
+            "all_mapped_area_upper_percent": 0.0,
+            "positive_area_building_hits": 0,
+            "unknown_buildings_without_known_hit": 0
+          }
+        ],
+        "native_cells_overlapping_footprints": [
+          {
+            "row": 215,
+            "col": 1045,
+            "source_value": 7.401924133300781,
+            "valid": true,
+            "overlap_buildings": 8079,
+            "overlap_footprint_m2": 5116978.7320303675
+          },
+          {
+            "row": 215,
+            "col": 1046,
+            "source_value": 7.520803451538086,
+            "valid": true,
+            "overlap_buildings": 168751,
+            "overlap_footprint_m2": 73083393.33056954
+          },
+          {
+            "row": 215,
+            "col": 1047,
+            "source_value": 7.611475467681885,
+            "valid": true,
+            "overlap_buildings": 21017,
+            "overlap_footprint_m2": 11208528.610844936
+          },
+          {
+            "row": 216,
+            "col": 1045,
+            "source_value": 6.0187458992004395,
+            "valid": true,
+            "overlap_buildings": 5747,
+            "overlap_footprint_m2": 2550541.075636605
+          },
+          {
+            "row": 216,
+            "col": 1046,
+            "source_value": 6.1181817054748535,
+            "valid": true,
+            "overlap_buildings": 29648,
+            "overlap_footprint_m2": 12873024.337447695
+          }
+        ]
+      },
+      "native_cells_with_representative_points": 5,
+      "annual_exceedance_probability_of_return_level": 0.01,
+      "raster": {
+        "working_crs": "EPSG:4326",
+        "resolution_degrees": [
+          0.2713213349009677,
+          0.2713213349009677
+        ],
+        "node_header": {
+          "columns": 1327,
+          "rows": 424,
+          "node_xmin": -180.0,
+          "node_xmax": 179.77209007868316,
+          "node_ymin": -55.0,
+          "node_ymax": 59.768924663109345,
+          "dx": 0.2713213349009677,
+          "dy": 0.2713213349009677,
+          "header_min": 0.0,
+          "header_max": 444.2024082883575,
+          "file_order": "south-to-north rows; west-to-east columns",
+          "embedded_crs": null,
+          "embedded_units": null
+        },
+        "nodata": 1.701410009187828e+38,
+        "source_sha256": "10582d9c05578a200248f785ddb426a175856dfc1fb5feb28035c30100619f3c",
+        "normalised_sha256": "7a7f42affd541f84ab0f8ff930cd6e4f204de465332163edada1f99b738aed17",
+        "resampling": "none",
+        "unit": "km/h gust"
+      }
+    },
+    "250": {
+      "mapped_buildings": 232804,
+      "valid_buildings": 232804,
+      "unknown_buildings": 0,
+      "unknown_reasons": {},
+      "valid_numeric_zero_buildings": 0,
+      "coverage_percent": 100.0,
+      "gust_kmh_min": 16.90398597717285,
+      "gust_kmh_max": 19.43607521057129,
+      "gust_kmh_mean": 18.942029752013784,
+      "gust_ms_min": 4.695551660325792,
+      "gust_ms_max": 5.398909780714247,
+      "threshold_kmh": 80.0,
+      "threshold_ms": 22.22222222222222,
+      "below_threshold_buildings": 232804,
+      "at_or_above_threshold_buildings": 0,
+      "at_or_above_percent_valid": 0.0,
+      "all_mapped_exposure_lower_percent": 0.0,
+      "all_mapped_exposure_upper_percent": 0.0,
+      "classification": "Native km/h gust >= threshold; no sustained-wind conversion.",
+      "centroid_sensitivity": {
+        "different_gust_assignments": 17,
+        "different_screening_classes": 0,
+        "summary": {
+          "mapped_buildings": 232804,
+          "valid_buildings": 232804,
+          "unknown_buildings": 0,
+          "unknown_reasons": {},
+          "valid_numeric_zero_buildings": 0,
+          "coverage_percent": 100.0,
+          "gust_kmh_min": 16.90398597717285,
+          "gust_kmh_max": 19.43607521057129,
+          "gust_kmh_mean": 18.942040175888227,
+          "gust_ms_min": 4.695551660325792,
+          "gust_ms_max": 5.398909780714247,
+          "threshold_kmh": 80.0,
+          "threshold_ms": 22.22222222222222,
+          "below_threshold_buildings": 232804,
+          "at_or_above_threshold_buildings": 0,
+          "at_or_above_percent_valid": 0.0,
+          "all_mapped_exposure_lower_percent": 0.0,
+          "all_mapped_exposure_upper_percent": 0.0,
+          "classification": "Native km/h gust >= threshold; no sustained-wind conversion."
+        }
+      },
+      "exact_footprint_cell_overlap": {
+        "area_crs": "EPSG:6933",
+        "boundary_clipped_footprint_m2": 104832466.08462855,
+        "valid_wind_footprint_m2": 104832466.08652914,
+        "unknown_wind_footprint_m2": 0.0,
+        "area_coverage_percent": 100.00000000181298,
+        "thresholds": [
+          {
+            "gust_threshold_kmh": 80.0,
+            "known_exposed_footprint_m2": 0.0,
+            "exposed_area_percent_valid": 0.0,
+            "all_mapped_area_lower_percent": 0.0,
+            "all_mapped_area_upper_percent": 0.0,
+            "positive_area_building_hits": 0,
+            "unknown_buildings_without_known_hit": 0
+          }
+        ],
+        "native_cells_overlapping_footprints": [
+          {
+            "row": 215,
+            "col": 1045,
+            "source_value": 19.042417526245117,
+            "valid": true,
+            "overlap_buildings": 8079,
+            "overlap_footprint_m2": 5116978.7320303675
+          },
+          {
+            "row": 215,
+            "col": 1046,
+            "source_value": 19.265588760375977,
+            "valid": true,
+            "overlap_buildings": 168751,
+            "overlap_footprint_m2": 73083393.33056954
+          },
+          {
+            "row": 215,
+            "col": 1047,
+            "source_value": 19.43607521057129,
+            "valid": true,
+            "overlap_buildings": 21017,
+            "overlap_footprint_m2": 11208528.610844936
+          },
+          {
+            "row": 216,
+            "col": 1045,
+            "source_value": 16.90398597717285,
+            "valid": true,
+            "overlap_buildings": 5747,
+            "overlap_footprint_m2": 2550541.075636605
+          },
+          {
+            "row": 216,
+            "col": 1046,
+            "source_value": 17.110065460205078,
+            "valid": true,
+            "overlap_buildings": 29648,
+            "overlap_footprint_m2": 12873024.337447695
+          }
+        ]
+      },
+      "native_cells_with_representative_points": 5,
+      "annual_exceedance_probability_of_return_level": 0.004,
+      "raster": {
+        "working_crs": "EPSG:4326",
+        "resolution_degrees": [
+          0.2713213349009677,
+          0.2713213349009677
+        ],
+        "node_header": {
+          "columns": 1327,
+          "rows": 424,
+          "node_xmin": -180.0,
+          "node_xmax": 179.77209007868316,
+          "node_ymin": -55.0,
+          "node_ymax": 59.768924663109345,
+          "dx": 0.2713213349009677,
+          "dy": 0.2713213349009677,
+          "header_min": 0.0,
+          "header_max": 511.2929604434403,
+          "file_order": "south-to-north rows; west-to-east columns",
+          "embedded_crs": null,
+          "embedded_units": null
+        },
+        "nodata": 1.701410009187828e+38,
+        "source_sha256": "54b1944080332cf77ffb5224423f0a7bcc15bf55ead34f49160e4d96115028be",
+        "normalised_sha256": "0dacab410c620d3c5cd4ac54853b6afc6436eb3939942e45df657088cc2f6739",
+        "resampling": "none",
+        "unit": "km/h gust"
+      }
+    },
+    "500": {
+      "mapped_buildings": 232804,
+      "valid_buildings": 232804,
+      "unknown_buildings": 0,
+      "unknown_reasons": {},
+      "valid_numeric_zero_buildings": 0,
+      "coverage_percent": 100.0,
+      "gust_kmh_min": 28.36084747314453,
+      "gust_kmh_max": 31.769683837890625,
+      "gust_kmh_mean": 31.065662060141804,
+      "gust_ms_min": 7.8780131869845915,
+      "gust_ms_max": 8.82491217719184,
+      "threshold_kmh": 80.0,
+      "threshold_ms": 22.22222222222222,
+      "below_threshold_buildings": 232804,
+      "at_or_above_threshold_buildings": 0,
+      "at_or_above_percent_valid": 0.0,
+      "all_mapped_exposure_lower_percent": 0.0,
+      "all_mapped_exposure_upper_percent": 0.0,
+      "classification": "Native km/h gust >= threshold; no sustained-wind conversion.",
+      "centroid_sensitivity": {
+        "different_gust_assignments": 17,
+        "different_screening_classes": 0,
+        "summary": {
+          "mapped_buildings": 232804,
+          "valid_buildings": 232804,
+          "unknown_buildings": 0,
+          "unknown_reasons": {},
+          "valid_numeric_zero_buildings": 0,
+          "coverage_percent": 100.0,
+          "gust_kmh_min": 28.36084747314453,
+          "gust_kmh_max": 31.769683837890625,
+          "gust_kmh_mean": 31.06567609628241,
+          "gust_ms_min": 7.8780131869845915,
+          "gust_ms_max": 8.82491217719184,
+          "threshold_kmh": 80.0,
+          "threshold_ms": 22.22222222222222,
+          "below_threshold_buildings": 232804,
+          "at_or_above_threshold_buildings": 0,
+          "at_or_above_percent_valid": 0.0,
+          "all_mapped_exposure_lower_percent": 0.0,
+          "all_mapped_exposure_upper_percent": 0.0,
+          "classification": "Native km/h gust >= threshold; no sustained-wind conversion."
+        }
+      },
+      "exact_footprint_cell_overlap": {
+        "area_crs": "EPSG:6933",
+        "boundary_clipped_footprint_m2": 104832466.08462855,
+        "valid_wind_footprint_m2": 104832466.08652914,
+        "unknown_wind_footprint_m2": 0.0,
+        "area_coverage_percent": 100.00000000181298,
+        "thresholds": [
+          {
+            "gust_threshold_kmh": 80.0,
+            "known_exposed_footprint_m2": 0.0,
+            "exposed_area_percent_valid": 0.0,
+            "all_mapped_area_lower_percent": 0.0,
+            "all_mapped_area_upper_percent": 0.0,
+            "positive_area_building_hits": 0,
+            "unknown_buildings_without_known_hit": 0
+          }
+        ],
+        "native_cells_overlapping_footprints": [
+          {
+            "row": 215,
+            "col": 1045,
+            "source_value": 31.126449584960938,
+            "valid": true,
+            "overlap_buildings": 8079,
+            "overlap_footprint_m2": 5116978.7320303675
+          },
+          {
+            "row": 215,
+            "col": 1046,
+            "source_value": 31.48335838317871,
+            "valid": true,
+            "overlap_buildings": 168751,
+            "overlap_footprint_m2": 73083393.33056954
+          },
+          {
+            "row": 215,
+            "col": 1047,
+            "source_value": 31.769683837890625,
+            "valid": true,
+            "overlap_buildings": 21017,
+            "overlap_footprint_m2": 11208528.610844936
+          },
+          {
+            "row": 216,
+            "col": 1045,
+            "source_value": 28.36084747314453,
+            "valid": true,
+            "overlap_buildings": 5747,
+            "overlap_footprint_m2": 2550541.075636605
+          },
+          {
+            "row": 216,
+            "col": 1046,
+            "source_value": 28.686662673950195,
+            "valid": true,
+            "overlap_buildings": 29648,
+            "overlap_footprint_m2": 12873024.337447695
+          }
+        ]
+      },
+      "native_cells_with_representative_points": 5,
+      "annual_exceedance_probability_of_return_level": 0.002,
+      "raster": {
+        "working_crs": "EPSG:4326",
+        "resolution_degrees": [
+          0.2713213349009677,
+          0.2713213349009677
+        ],
+        "node_header": {
+          "columns": 1327,
+          "rows": 424,
+          "node_xmin": -180.0,
+          "node_xmax": 179.77209007868316,
+          "node_ymin": -55.0,
+          "node_ymax": 59.768924663109345,
+          "dx": 0.2713213349009677,
+          "dy": 0.2713213349009677,
+          "header_min": 0.0,
+          "header_max": 559.5122940695497,
+          "file_order": "south-to-north rows; west-to-east columns",
+          "embedded_crs": null,
+          "embedded_units": null
+        },
+        "nodata": 1.701410009187828e+38,
+        "source_sha256": "7614de549729ec20d33fffcfb33cfc52efc463528d7af6e0a7c71265cd2b0e98",
+        "normalised_sha256": "286d5f11c292a0c61bda81b70a4bd94fd569c3b794c0a0080b0cced25a96e95a",
+        "resampling": "none",
+        "unit": "km/h gust"
+      }
+    },
+    "1000": {
+      "mapped_buildings": 232804,
+      "valid_buildings": 232804,
+      "unknown_buildings": 0,
+      "unknown_reasons": {},
+      "valid_numeric_zero_buildings": 0,
+      "coverage_percent": 100.0,
+      "gust_kmh_min": 43.46550750732422,
+      "gust_kmh_max": 47.51618194580078,
+      "gust_kmh_mean": 46.62528898227633,
+      "gust_ms_min": 12.073752085367838,
+      "gust_ms_max": 13.198939429389105,
+      "threshold_kmh": 80.0,
+      "threshold_ms": 22.22222222222222,
+      "below_threshold_buildings": 232804,
+      "at_or_above_threshold_buildings": 0,
+      "at_or_above_percent_valid": 0.0,
+      "all_mapped_exposure_lower_percent": 0.0,
+      "all_mapped_exposure_upper_percent": 0.0,
+      "classification": "Native km/h gust >= threshold; no sustained-wind conversion.",
+      "centroid_sensitivity": {
+        "different_gust_assignments": 17,
+        "different_screening_classes": 0,
+        "summary": {
+          "mapped_buildings": 232804,
+          "valid_buildings": 232804,
+          "unknown_buildings": 0,
+          "unknown_reasons": {},
+          "valid_numeric_zero_buildings": 0,
+          "coverage_percent": 100.0,
+          "gust_kmh_min": 43.46550750732422,
+          "gust_kmh_max": 47.51618194580078,
+          "gust_kmh_mean": 46.625305584969325,
+          "gust_ms_min": 12.073752085367838,
+          "gust_ms_max": 13.198939429389105,
+          "threshold_kmh": 80.0,
+          "threshold_ms": 22.22222222222222,
+          "below_threshold_buildings": 232804,
+          "at_or_above_threshold_buildings": 0,
+          "at_or_above_percent_valid": 0.0,
+          "all_mapped_exposure_lower_percent": 0.0,
+          "all_mapped_exposure_upper_percent": 0.0,
+          "classification": "Native km/h gust >= threshold; no sustained-wind conversion."
+        }
+      },
+      "exact_footprint_cell_overlap": {
+        "area_crs": "EPSG:6933",
+        "boundary_clipped_footprint_m2": 104832466.08462855,
+        "valid_wind_footprint_m2": 104832466.08652914,
+        "unknown_wind_footprint_m2": 0.0,
+        "area_coverage_percent": 100.00000000181298,
+        "thresholds": [
+          {
+            "gust_threshold_kmh": 80.0,
+            "known_exposed_footprint_m2": 0.0,
+            "exposed_area_percent_valid": 0.0,
+            "all_mapped_area_lower_percent": 0.0,
+            "all_mapped_area_upper_percent": 0.0,
+            "positive_area_building_hits": 0,
+            "unknown_buildings_without_known_hit": 0
+          }
+        ],
+        "native_cells_overlapping_footprints": [
+          {
+            "row": 215,
+            "col": 1045,
+            "source_value": 46.57110595703125,
+            "valid": true,
+            "overlap_buildings": 8079,
+            "overlap_footprint_m2": 5116978.7320303675
+          },
+          {
+            "row": 215,
+            "col": 1046,
+            "source_value": 47.09001922607422,
+            "valid": true,
+            "overlap_buildings": 168751,
+            "overlap_footprint_m2": 73083393.33056954
+          },
+          {
+            "row": 215,
+            "col": 1047,
+            "source_value": 47.51618194580078,
+            "valid": true,
+            "overlap_buildings": 21017,
+            "overlap_footprint_m2": 11208528.610844936
+          },
+          {
+            "row": 216,
+            "col": 1045,
+            "source_value": 43.46550750732422,
+            "valid": true,
+            "overlap_buildings": 5747,
+            "overlap_footprint_m2": 2550541.075636605
+          },
+          {
+            "row": 216,
+            "col": 1046,
+            "source_value": 43.964229583740234,
+            "valid": true,
+            "overlap_buildings": 29648,
+            "overlap_footprint_m2": 12873024.337447695
+          }
+        ]
+      },
+      "native_cells_with_representative_points": 5,
+      "annual_exceedance_probability_of_return_level": 0.001,
+      "raster": {
+        "working_crs": "EPSG:4326",
+        "resolution_degrees": [
+          0.2713213349009677,
+          0.2713213349009677
+        ],
+        "node_header": {
+          "columns": 1327,
+          "rows": 424,
+          "node_xmin": -180.0,
+          "node_xmax": 179.77209007868316,
+          "node_ymin": -55.0,
+          "node_ymax": 59.768924663109345,
+          "dx": 0.2713213349009677,
+          "dy": 0.2713213349009677,
+          "header_min": 0.0,
+          "header_max": 612.570411817562,
+          "file_order": "south-to-north rows; west-to-east columns",
+          "embedded_crs": null,
+          "embedded_units": null
+        },
+        "nodata": 1.701410009187828e+38,
+        "source_sha256": "183ee3cc4f7a0c6f5985d345adacfd8ec4d6c17cde57dcc7684d7565b9d5edcc",
+        "normalised_sha256": "4b89a91deda08557a2eaf549fbefee50080c5294c5f8aee4a49bcfb326df4756",
+        "resampling": "none",
+        "unit": "km/h gust"
+      }
+    }
+  }
+}

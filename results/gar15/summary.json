@@ -1,0 +1,81 @@
+{
+  "name": "Mapped building exposure to GAR15 tropical cyclone gusts",
+  "status": "research_pilot_computed_pending_review",
+  "run_at_utc": "2026-11-16T05:02:10.338816+00:00",
+  "code_commit_executed": "c7b0bddbc867bee30241eac5287d0ef0e8b75bdf",
+  "source": "HDX UNDRR GAR15 original native grid",
+  "source_crs": "EPSG:4326 / original UNDRR GCS_WGS_1984 metadata",
+  "wind": "3-second gust at10m; km/h",
+  "overture_release": "2026-10-21.0",
+  "mapped_buildings": 232804,
+  "source_support": "0.2713213349009677degrees, approximately30km; five native cells contain building points",
+  "boundary": {
+    "provider": "geoBoundaries gbOpen",
+    "boundary_id": "SGP-ADM0-21272760",
+    "source": "Urban Redevelopment Authority, derived from ADM3",
+    "year_represented": "2016",
+    "commit": "9469f09",
+    "licence": "ODbL 1.0",
+    "scope_limitation": "Selected historical land boundary; later reclamation and omitted outlying areas limit a present-day all-country interpretation."
+  },
+  "boundary_clipped_footprint_m2": 104832466.08462855,
+  "country_class_transfer": false,
+  "resampling": "none",
+  "return_period_results": [
+    {
+      "return_period_years": 50,
+      "gust_min_kmh": 1.8657695055007935,
+      "gust_max_kmh": 2.6007916927337646,
+      "gust_mean_kmh": 2.464437213353227,
+      "valid_buildings": 232804,
+      "unknown_buildings": 0,
+      "at_or_above_80_kmh_buildings": 0,
+      "native_cells_with_building_points": 5
+    },
+    {
+      "return_period_years": 100,
+      "gust_min_kmh": 6.0187458992004395,
+      "gust_max_kmh": 7.611475467681885,
+      "gust_mean_kmh": 7.310194090255292,
+      "valid_buildings": 232804,
+      "unknown_buildings": 0,
+      "at_or_above_80_kmh_buildings": 0,
+      "native_cells_with_building_points": 5
+    },
+    {
+      "return_period_years": 250,
+      "gust_min_kmh": 16.90398597717285,
+      "gust_max_kmh": 19.43607521057129,
+      "gust_mean_kmh": 18.942029752013784,
+      "valid_buildings": 232804,
+      "unknown_buildings": 0,
+      "at_or_above_80_kmh_buildings": 0,
+      "native_cells_with_building_points": 5
+    },
+    {
+      "return_period_years": 500,
+      "gust_min_kmh": 28.36084747314453,
+      "gust_max_kmh": 31.769683837890625,
+      "gust_mean_kmh": 31.065662060141804,
+      "valid_buildings": 232804,
+      "unknown_buildings": 0,
+      "at_or_above_80_kmh_buildings": 0,
+      "native_cells_with_building_points": 5
+    },
+    {
+      "return_period_years": 1000,
+      "gust_min_kmh": 43.46550750732422,
+      "gust_max_kmh": 47.51618194580078,
+      "gust_mean_kmh": 46.62528898227633,
+      "valid_buildings": 232804,
+      "unknown_buildings": 0,
+      "at_or_above_80_kmh_buildings": 0,
+      "native_cells_with_building_points": 5
+    }
+  ],
+  "source_missing_value_rule": "Preserve native mask. Nonfinite, negative and outside-domain assignments unknown. Missing gust attributes null, never replaced by a national class or zero.",
+  "all_selected_buildings_valid_at_every_period": true,
+  "result_meaning": "Modelled cyclone gust exposure screening; no physical vulnerability or building damage/loss probability estimated. All selected buildings are below80km/h at supplied return periods; this is not a zero-risk claim.",
+  "review_status": "research pilot pending scientific review; personal private repository only",
+  "validation": "All saved assignments match original GDAL-decoded GRD values, masks, source cell indices and frozen Overture representative points. Native matrix and masks unchanged. Centroid/coordinate-shift sensitivity changes no80km/h class."
+}

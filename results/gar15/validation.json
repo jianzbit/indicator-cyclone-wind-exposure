@@ -1,0 +1,223 @@
+{
+  "source_hashes": "passed",
+  "no_country_transfer": true,
+  "independent_raw_node_sampling": {
+    "50": {
+      "all_buildings_match": true,
+      "checked": 232804
+    },
+    "100": {
+      "all_buildings_match": true,
+      "checked": 232804
+    },
+    "250": {
+      "all_buildings_match": true,
+      "checked": 232804
+    },
+    "500": {
+      "all_buildings_match": true,
+      "checked": 232804
+    },
+    "1000": {
+      "all_buildings_match": true,
+      "checked": 232804
+    }
+  },
+  "original_gdal_driver_checks": {
+    "50": "full matrix and transform match",
+    "100": "full matrix and transform match",
+    "250": "full matrix and transform match",
+    "500": "full matrix and transform match",
+    "1000": "full matrix and transform match"
+  },
+  "alignment_sensitivity": {
+    "50": [
+      {
+        "longitude_shift_degrees": 0.001,
+        "latitude_shift_degrees": 0,
+        "changed_values": 910,
+        "changed_classes": 0,
+        "maximum_absolute_gust_change_kmh": 0.050314903259277344
+      },
+      {
+        "longitude_shift_degrees": -0.001,
+        "latitude_shift_degrees": 0,
+        "changed_values": 875,
+        "changed_classes": 0,
+        "maximum_absolute_gust_change_kmh": 0.050314903259277344
+      },
+      {
+        "longitude_shift_degrees": 0,
+        "latitude_shift_degrees": 0.001,
+        "changed_values": 1230,
+        "changed_classes": 0,
+        "maximum_absolute_gust_change_kmh": 0.6561800241470337
+      },
+      {
+        "longitude_shift_degrees": 0,
+        "latitude_shift_degrees": -0.001,
+        "changed_values": 1220,
+        "changed_classes": 0,
+        "maximum_absolute_gust_change_kmh": 0.6561800241470337
+      }
+    ],
+    "100": [
+      {
+        "longitude_shift_degrees": 0.001,
+        "latitude_shift_degrees": 0,
+        "changed_values": 910,
+        "changed_classes": 0,
+        "maximum_absolute_gust_change_kmh": 0.11887931823730469
+      },
+      {
+        "longitude_shift_degrees": -0.001,
+        "latitude_shift_degrees": 0,
+        "changed_values": 875,
+        "changed_classes": 0,
+        "maximum_absolute_gust_change_kmh": 0.11887931823730469
+      },
+      {
+        "longitude_shift_degrees": 0,
+        "latitude_shift_degrees": 0.001,
+        "changed_values": 1230,
+        "changed_classes": 0,
+        "maximum_absolute_gust_change_kmh": 1.4026217460632324
+      },
+      {
+        "longitude_shift_degrees": 0,
+        "latitude_shift_degrees": -0.001,
+        "changed_values": 1220,
+        "changed_classes": 0,
+        "maximum_absolute_gust_change_kmh": 1.4026217460632324
+      }
+    ],
+    "250": [
+      {
+        "longitude_shift_degrees": 0.001,
+        "latitude_shift_degrees": 0,
+        "changed_values": 910,
+        "changed_classes": 0,
+        "maximum_absolute_gust_change_kmh": 0.22317123413085938
+      },
+      {
+        "longitude_shift_degrees": -0.001,
+        "latitude_shift_degrees": 0,
+        "changed_values": 875,
+        "changed_classes": 0,
+        "maximum_absolute_gust_change_kmh": 0.22317123413085938
+      },
+      {
+        "longitude_shift_degrees": 0,
+        "latitude_shift_degrees": 0.001,
+        "changed_values": 1230,
+        "changed_classes": 0,
+        "maximum_absolute_gust_change_kmh": 2.1555233001708984
+      },
+      {
+        "longitude_shift_degrees": 0,
+        "latitude_shift_degrees": -0.001,
+        "changed_values": 1220,
+        "changed_classes": 0,
+        "maximum_absolute_gust_change_kmh": 2.1555233001708984
+      }
+    ],
+    "500": [
+      {
+        "longitude_shift_degrees": 0.001,
+        "latitude_shift_degrees": 0,
+        "changed_values": 910,
+        "changed_classes": 0,
+        "maximum_absolute_gust_change_kmh": 0.35690879821777344
+      },
+      {
+        "longitude_shift_degrees": -0.001,
+        "latitude_shift_degrees": 0,
+        "changed_values": 875,
+        "changed_classes": 0,
+        "maximum_absolute_gust_change_kmh": 0.35690879821777344
+      },
+      {
+        "longitude_shift_degrees": 0,
+        "latitude_shift_degrees": 0.001,
+        "changed_values": 1230,
+        "changed_classes": 0,
+        "maximum_absolute_gust_change_kmh": 2.7966957092285156
+      },
+      {
+        "longitude_shift_degrees": 0,
+        "latitude_shift_degrees": -0.001,
+        "changed_values": 1220,
+        "changed_classes": 0,
+        "maximum_absolute_gust_change_kmh": 2.7966957092285156
+      }
+    ],
+    "1000": [
+      {
+        "longitude_shift_degrees": 0.001,
+        "latitude_shift_degrees": 0,
+        "changed_values": 910,
+        "changed_classes": 0,
+        "maximum_absolute_gust_change_kmh": 0.5189132690429688
+      },
+      {
+        "longitude_shift_degrees": -0.001,
+        "latitude_shift_degrees": 0,
+        "changed_values": 875,
+        "changed_classes": 0,
+        "maximum_absolute_gust_change_kmh": 0.5189132690429688
+      },
+      {
+        "longitude_shift_degrees": 0,
+        "latitude_shift_degrees": 0.001,
+        "changed_values": 1230,
+        "changed_classes": 0,
+        "maximum_absolute_gust_change_kmh": 3.1257896423339844
+      },
+      {
+        "longitude_shift_degrees": 0,
+        "latitude_shift_degrees": -0.001,
+        "changed_values": 1220,
+        "changed_classes": 0,
+        "maximum_absolute_gust_change_kmh": 3.1257896423339844
+      }
+    ]
+  },
+  "positive_controls": {
+    "50": {
+      "longitude": 121.0,
+      "latitude": 14.6,
+      "gust_kmh": 234.8711395263672,
+      "purpose": "Engineering source-pixel control, not a second country pilot."
+    },
+    "100": {
+      "longitude": 121.0,
+      "latitude": 14.6,
+      "gust_kmh": 272.3513488769531,
+      "purpose": "Engineering source-pixel control, not a second country pilot."
+    },
+    "250": {
+      "longitude": 121.0,
+      "latitude": 14.6,
+      "gust_kmh": 331.2348937988281,
+      "purpose": "Engineering source-pixel control, not a second country pilot."
+    },
+    "500": {
+      "longitude": 121.0,
+      "latitude": 14.6,
+      "gust_kmh": 384.1015625,
+      "purpose": "Engineering source-pixel control, not a second country pilot."
+    },
+    "1000": {
+      "longitude": 121.0,
+      "latitude": 14.6,
+      "gust_kmh": 443.05194091796875,
+      "purpose": "Engineering source-pixel control, not a second country pilot."
+    }
+  },
+  "return_level_monotonicity": {
+    "buildings_checked": 232804,
+    "violations": 0,
+    "valid_adjacent_return_period_pairs": 931216,
+    "unknown_pairs_excluded": 0
+  }
+}

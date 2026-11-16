@@ -1,0 +1,2 @@
+# Preserve hashed CSV bytes; the standard CSV writer uses CRLF line endings.
+results/gar15/*.csv -text whitespace=trailing-space,space-before-tab,cr-at-eol

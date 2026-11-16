@@ -1,0 +1,55 @@
+{
+  "title": "Singapore GAR15 derived pilot artifact hashes",
+  "code_commit_executed": "c7b0bddbc867bee30241eac5287d0ef0e8b75bdf",
+  "run_at_utc": "2026-11-16T05:02:10.338816+00:00",
+  "repository": "https://github.com/jianzbit/indicator-cyclone-wind-exposure",
+  "visibility": "private",
+  "artifacts": {
+    "SINGAPORE_PILOT.md": {
+      "sha256": "5861d214712f30fda4f1da1ad4d6f18a12eb39c045df324bfdb6e75552d11802",
+      "bytes": 5457
+    },
+    "building_review_sample.csv": {
+      "sha256": "7f6ef71cbcaa3f07d542612b5895576cd314326a77d51aefc5aab727a631eb41",
+      "bytes": 1921
+    },
+    "independent_audit.json": {
+      "sha256": "2ba4669c6a489ee70cf840ce63399b4943f479f0fa6b1d6dc8c20e9c5f9cd540",
+      "bytes": 3690
+    },
+    "native_cell_accounting.csv": {
+      "sha256": "2b2920d67bf74b2a4222a833efe75e31246ab16c4cac3678a1d4f9d1c32da371",
+      "bytes": 3029
+    },
+    "run_provenance.json": {
+      "sha256": "9385c4d970127c1beb67bac8704d1c8d5f12d06f6ec336eca27bb7a1a66297a2",
+      "bytes": 1370
+    },
+    "singapore_building_exposure.parquet": {
+      "sha256": "e190d7114068b0082c512eef05f05d93302b866c8a3a9c5a905b72e5ac3a9cd4",
+      "bytes": 10473147
+    },
+    "singapore_gar15_exposure.png": {
+      "sha256": "893edef8d434b3209c33c0eefbac6b5876f68d04af3c4b91086feb5e9ee09912",
+      "bytes": 432120
+    },
+    "singapore_results.json": {
+      "sha256": "54d79895e7b580361d3727fe0b5100cc3d03c277b3a838d56b9a4d20fa0242d1",
+      "bytes": 27547
+    },
+    "summary.json": {
+      "sha256": "1e83f05e1f15dcc79fd431f831b11d335eaba0202f0e39641e1b3f37bbc4273f",
+      "bytes": 3572
+    },
+    "validation.json": {
+      "sha256": "8d59d6480f646686d2984ec4c8f456bfacc6f4d78b6c0996502e89c71729c824",
+      "bytes": 6464
+    }
+  },
+  "postprocessing_code_sha256": {
+    "scripts/audit_gar15_singapore.py": "c6e578905eb9a83689bd347107f0f8d9f1d4941f3706c535a9ae0a0b6d966bb5",
+    "scripts/plot_gar15_singapore.py": "608cf5c7c0ca1d3e79340ff5fff4dfd66bd3cfabaab69bfdf89aad8917554a60"
+  },
+  "raw_data_committed": false,
+  "self_hash_excluded": true
+}

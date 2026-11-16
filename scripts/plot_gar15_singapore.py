@@ -1,6 +1,5 @@
 """Native-grid map and return-level ranges; no invented building-scale wind detail."""
 from pathlib import Path
-import csv
 import json
 import os
 
@@ -13,6 +12,7 @@ from matplotlib.colors import Normalize
 from matplotlib.patches import Rectangle
 import numpy as np
 import pyarrow.parquet as pq
+import rasterio
 import shapely
 from shapely.geometry import shape
 
@@ -21,8 +21,19 @@ def plot():
     out=ROOT/"results/gar15"
     result=json.loads((out/"singapore_results.json").read_text())
     table=pq.read_table(out/"singapore_building_exposure.parquet",columns=["longitude","latitude"])
-    cells=[r for r in csv.DictReader((out/"native_cell_accounting.csv").open())
-           if r["return_period_years"]=="1000"]
+    cells=[]
+    # Draw the complete source window, including cells without mapped footprints.
+    # Empty building coverage must not appear as a missing hazard pixel.
+    with rasterio.open(ROOT/"data/derived/gar15/gar15_rp1000_kmh.tif") as source:
+        window=rasterio.windows.from_bounds(103.59,1.17,104.11,1.49,source.transform)
+        r0,c0=int(np.floor(window.row_off)),int(np.floor(window.col_off))
+        r1,c1=int(np.ceil(window.row_off+window.height)),int(np.ceil(window.col_off+window.width))
+        data,mask=source.read(1),source.read_masks(1)>0
+        for row in range(r0,r1):
+            for col in range(c0,c1):
+                x,y=source.xy(row,col)
+                cells.append({"longitude":x,"latitude":y,"gust_kmh":float(data[row,col]),
+                              "valid":bool(mask[row,col] and np.isfinite(data[row,col]) and data[row,col]>=0)})
     periods=[int(x) for x in result["return_periods"]]
     stats=[result["return_periods"][str(x)] for x in periods]
     fig,(ax,curve)=plt.subplots(1,2,figsize=(13,6.5),gridspec_kw={"width_ratios":[1.3,1]})
@@ -31,7 +42,7 @@ def plot():
     spacing=stats[-1]["raster"]["resolution_degrees"][0]
     for cell in cells:
         x,y=[float(cell[k]) for k in ["longitude","latitude"]]
-        valid=cell["valid"].lower()=="true"
+        valid=cell["valid"]
         color=cmap(norm(float(cell["gust_kmh"]))) if valid else "#d1d5db"
         ax.add_patch(Rectangle((x-spacing/2,y-spacing/2),spacing,spacing,
                               facecolor=color,edgecolor="#64748b",lw=1.1,
@@ -58,8 +69,8 @@ def plot():
     curve.set_title("Return-level wind across the building stock",loc="left",fontsize=11)
     curve.legend(loc="upper left",bbox_to_anchor=(0,0.87),frameon=False,fontsize=8)
     fig.suptitle("Singapore | GAR15 cyclone gust exposure",x=.06,ha="left",fontsize=18,weight="bold")
-    fig.text(.06,.045,f"{result['mapped_buildings']:,} mapped Overture buildings | release 2026-10-21.0 | selected 2016 land boundary\n"
-             "Native-grid screening; no country-class transfer. Wind gusts retain the GAR15 convention.\n"
+    fig.text(.06,.045,f"{result['mapped_buildings']:,} mapped Overture buildings | {stats[-1]['native_cells_with_representative_points']} native cells with building points | selected 2016 land boundary\n"
+             "GAR15: 3-second gust at 10 m; Overture: 2026-10-21.0. Missing hazard cells are grey/hatched.\n"
              "WGS84 follows UNDRR original metadata; native GRD has no CRS tag. No damage probability or engineering assessment.",
              fontsize=8.5,color="#455468")
     fig.subplots_adjust(left=.065,right=.975,bottom=.23,top=.84,wspace=.33)

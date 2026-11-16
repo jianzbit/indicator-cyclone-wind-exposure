@@ -1,0 +1,27 @@
+{
+  "run_at_utc": "2026-11-16T05:02:10.338816+00:00",
+  "git_code_commit": "c7b0bddbc867bee30241eac5287d0ef0e8b75bdf",
+  "code_sha256": {
+    "scripts/gar15.py": "d00e74e15f6ad793ce28e1fa5449e4628eead70569a43a32db75586123a336dd",
+    "scripts/run_gar15_singapore.py": "4c101b70dc718988acd8818a99b488801117d610f2b7b9c579f3f9e4b39b9486",
+    "scripts/run_singapore.py": "550c261144b00129a7fdeac603b39795e7d9cc1ed62e7dec9fc6da1a5cb26841",
+    "scripts/acquire_inputs.py": "be5d2565fcdf6e9b46423bc9dbf1ba0793637baebef5b0a492d8b8a38b709762"
+  },
+  "config_sha256": "6af33f8c8442b3e506d4b4af8d9f39c6ea5c789291441032e89c5606a34fdf3d",
+  "inventory_lock_sha256": "1347fffb4ae9f0b68b15d45518f5544baa3342cd11c4ef7cbdb1f28b515aa0e4",
+  "assignment_sha256": "e190d7114068b0082c512eef05f05d93302b866c8a3a9c5a905b72e5ac3a9cd4",
+  "boundary_sha256": "d347c753ec38568609f9414da6b85ec46d2a776d1a3c99b9634822735a335c38",
+  "building_logical_sha256": "d97458c0a315169c0be8f5c63ff1b77ee8769a0326f43cb185cfcac7f447b647",
+  "packages": {
+    "numpy": "2.5.4",
+    "rasterio": "1.5.2",
+    "pyproj": "3.8.0",
+    "shapely": "2.2.0",
+    "pyarrow": "26.0.1"
+  },
+  "private_repository": "jianzbit/indicator-cyclone-wind-exposure",
+  "country_class_transfer": false,
+  "raw_data_redistributed": false,
+  "derived_building_results_in_private_repository": true,
+  "source_datum_confirmed": true
+}

@@ -1,6 +1,6 @@
 # GAR15 native-grid method verification
 
-15 November 2026. The user selected HDX GAR15 for a Singapore building-stock pilot, with coordinate system, wind units and classification checked before overlay. The latest instruction is to continue original-CRS research and **not run yet**. Original CRS verification is now complete; execution remains held. Personal private `jianzbit` repository only. No BIT shared repository or national-class assignment is used.
+16 November 2026. The user selected HDX GAR15 for a Singapore building-stock pilot, with coordinate system, wind units and classification checked before overlay. The user explicitly resumed the Singapore pilot after original-CRS confirmation. The native-grid overlay is now computed and independently audited; scientific review remains pending. Personal private `jianzbit` repository only. No BIT shared repository or national-class assignment is used.
 
 ## Coordinate encoding and datum status
 
@@ -17,7 +17,7 @@ The [Golden Software specification](https://surferhelp.goldensoftware.com/topics
 
 For stronger source identity, the original UNDRR RP50 and RP100 archives were downloaded. Despite different archive/member filenames, their unpacked GRD SHA-256 values are identical to HDX: RP50 `15db685184dfa82d9f0ce4340e805de9826f2773ae35cdd40ba7c4a2ac1e9a72`, RP100 `10582d9c05578a200248f785ddb426a175856dfc1fb5feb28035c30100619f3c`. The other three original metadata panels were checked, but their UNDRR archives were not additionally downloaded. [The evidence ledger](GAR15_ORIGINAL_CRS.json) distinguishes metadata checks from byte comparisons. The untagged file is assigned the publisher-declared reference system; this is no longer a working-datum assumption. JRC's adapted WGS84 layer and the AmeriGEOSS GFDRR metadata are corroboration only.
 
-`run_gar15_singapore.py` refuses to overlay while `execution_hold` is true, even with confirmed CRS. The earlier working-assumption override has been removed. The hold reflects the user's latest instruction; resuming requires a subsequent user instruction. No actual GAR15 building overlay, classified-building file, exposure plot or pilot result has been generated. Tests use artificial grids. Alignment shifts of +/-0.001 degree remain planned assignment-sensitivity checks, not confidence intervals or claimed error bounds.
+The user resumed execution; `execution_hold` is now false under that explicit instruction. The working-assumption override remains removed. The actual run produced per-building values/statuses/cell indices, exact footprint statistics, validation outputs and a native-grid plot. Thirteen fixture/legacy tests and a full saved-output original-GRD audit passed. Alignment shifts of +/-0.001 degree are executed sensitivity checks, not confidence intervals or claimed error bounds.
 
 Direct HTTP access to the legacy source returned 403; normal browser access to the original download page and its Info panels worked. The now-unrelated GeoNode domain and absence of exact-path Wayback snapshots did not establish source absence. The original UNDRR metadata resolves the earlier CRS evidence gap.
 
@@ -51,6 +51,16 @@ Representative-point counts and footprint areas have different denominators and 
 
 ## Verification and research limits
 
-Checks cover archive/member hashes, source header encoding, half-cell positioning, row reversal, exact threshold equality, masks, unknown denominators, adjacent buildings receiving different source classes, complete STAC partition selection and logical building identity. The full run additionally checks all selected points against raw node sampling, original-GDAL decoding when available, monotonic return levels, centroid/coordinate shifts, exact-area accounting and an in-domain positive source-pixel control. Positive controls are engineering checks, not validation of the wind model.
+Checks cover archive/member hashes, source header encoding, half-cell positioning, row reversal, exact threshold equality, masks, unknown denominators, adjacent buildings receiving different source classes, complete STAC partition selection and logical building identity. The completed full run checked all selected points against raw node sampling, original-GDAL decoding when available, monotonic return levels, centroid/coordinate shifts, exact-area accounting and an in-domain positive source-pixel control. Positive controls are engineering checks, not validation of the wind model.
 
 HDX's GAR15 terms allow noncommercial scientific research with attribution. The source limits intended use to broad screening and identifying where finer data are needed, and excludes local planning/critical decisions. This pilot is a private building-stock research comparison at approximately 30 km hazard support. It does not estimate structural vulnerability, rainfall, surge, damage probability or economic loss. The EnergyData catalogue's broader licence label has not been applied to the HDX resources. Overture and the boundary retain their ODbL attribution.
+
+## Executed Singapore findings, 16 November 2026
+
+All232804 selected building points have valid positive gust values at all five periods, spanning five native cells. NoData/unknown point counts are0. RP50/100/250/500/1000 ranges are1.86577–2.60079,6.01875–7.61148,16.90399–19.43608,28.36085–31.76968 and43.46551–47.51618km/h. All values remain below80km/h; no damage/zero-risk claim follows.
+
+The original GRD and normalized grids have identical values, transforms and masks. Original global masks have0 NoData pixels; each source has180160 unmasked numeric zeros, all retained. The selected Singapore values are positive. Missing-value behavior is checked with artificial masked/valid-zero inputs; it was not exercised by a missing Singapore pixel. Every saved building row matches its original Overture ID and representative-point coordinates; all five saved gusts and cell indices match the independent original GDAL path.
+
+Centroid choice changes17 gust assignments per period; coordinate shifts change875–1230, with0 threshold-class changes. Return levels pass931216 valid adjacent-period comparisons. The split projected footprint-area sum exceeds the unsplit total by0.0019006m², within rtol1e-10 plus atol0.01m²; unrounded percentages are retained in machine data. These are numerical consistency/sensitivity checks, not independent wind-model validation.
+
+See [the pilot report](../results/gar15/SINGAPORE_PILOT.md), [raw statistics](../results/gar15/singapore_results.json), [saved-output audit](../results/gar15/independent_audit.json) and [execution provenance](../results/gar15/run_provenance.json). The executed kernel is commit`c7b0bddbc867bee30241eac5287d0ef0e8b75bdf`.
