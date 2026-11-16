@@ -73,6 +73,16 @@ The additional public-source checks can be replayed offline with `.venv/bin/pyth
 
 Acquisition pins input hashes, Overture STAC partition selection and a logical building digest. Public release retention and changed API responses can limit future reacquisition; retained local snapshots support replay. Raw inputs and per-building numeric-comparator samples stay under ignored `data/`. The repository contains aggregate results, code and methods.
 
+## Local Singapore tropical cyclone map
+
+Run `.venv/bin/python scripts/serve_singapore_map.py --port 8791`, then open
+<http://127.0.0.1:8791/>. This is the completed Singapore pilot shown as an
+interactive native-wind-grid / original-building map, with all five return
+periods, layer controls, source inspection, neighbourhood views and export.
+All 232,804 selected points are retained. Original footprints load on demand;
+no national class is transferred to buildings. It uses local frozen inputs,
+creates no AWS resources and is not publicly hosted. [Viewer details](web/singapore/README.md).
+
 ## Review and provenance
 
 Forge lead `pi-d9b8a908d0092d2322668768365e45bee7ac5d7934acf79c4f37482db8be233e` remains needs_review. [Review questions](review/REVIEW.md) identify the missing processing evidence. A [maintainer inquiry draft](review/WSF_MAINTAINER_INQUIRY.txt) is prepared and has not been sent.

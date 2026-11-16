@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Explore Singapore building exposure to native GAR15 tropical cyclone gusts, overlaid with frozen Overture buildings.">
+  <title>Singapore Tropical Cyclone Atlas</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="vendor/maplibre-gl.css"><link rel="stylesheet" href="styles.css">
+  <script defer src="vendor/maplibre-gl.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<main id="atlas">
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Singapore Tropical Cyclone Atlas home"><span class="brand-mark" aria-hidden="true">◉</span><span><strong>Tropical Cyclone Atlas</strong><small>BUILDINGS · SINGAPORE</small></span></a>
+    <div class="edition"><span class="status-dot"></span>Private research pilot</div>
+    <nav aria-label="Map actions"><button id="home-button" title="Reset to Singapore">Singapore ↗</button><button id="panel-button" aria-expanded="true" aria-controls="sidebar">Layers &amp; data</button><button id="present-button" aria-pressed="false">Present</button><button id="share-button">Copy view</button><button id="save-button">Save PNG</button></nav>
+  </header>
+  <div id="map" aria-label="Interactive Singapore tropical cyclone gust and building exposure map" role="region"></div>
+  <aside id="sidebar" aria-label="Singapore results, map layers and selected features">
+    <div class="intro"><div class="eyebrow">HDX / UNDRR GAR15 × OVERTURE</div><h1>Wind, at the building.</h1><p>Explore modelled cyclone gusts where mapped buildings stand.</p></div>
+    <div class="definition"><span class="small-icon" aria-hidden="true">↗</span><span><strong>3-second gust · 10 m height</strong><small>Native ~30 km wind grid · WGS84</small></span></div>
+    <div class="section-head"><h2>Singapore</h2><span class="tag" id="period-tag">RP 1000</span></div>
+    <div class="range-number" id="gust-range">—</div><div class="secondary">km/h · range at building locations</div>
+    <div class="stat-grid"><div><strong id="building-count">—</strong><span>mapped buildings</span></div><div><strong id="coverage">—</strong><span>valid wind coverage</span></div></div>
+    <div class="screening-summary"><span class="class-dot below"></span><span>Below 80 km/h</span><strong id="below-count">—</strong><span class="class-dot above"></span><span>At or above 80 km/h</span><strong id="exposed-count">—</strong><span class="class-dot unknown"></span><span>NoData / unknown</span><strong id="unknown-count">—</strong></div>
+    <p class="scope-note">Counts use the selected 2016 land boundary. Below threshold does not mean zero risk.</p>
+    <section class="return-curve" aria-labelledby="curve-title"><div class="section-head"><h2 id="curve-title">Return levels</h2><span class="subtle">km/h · fixed scale</span></div><div id="curve"></div><p class="scope-note">Bars show the range across building locations; the dot is the building-weighted mean.</p></section>
+    <label class="field">Neighbourhood shortcut<select id="place-select"><option value="">Choose a neighbourhood</option><option value="cbd">Downtown / Marina Bay</option><option value="tuas">Tuas industrial area</option><option value="changi">Changi</option><option value="woodlands">Woodlands</option><option value="jurong">Jurong East</option></select></label>
+    <details class="layers" open><summary>Map layers</summary><div class="layer-list">
+      <label><input id="layer-hazard" type="checkbox" checked><span>Native cyclone gust field<small>Complete source cells; no resampling</small></span></label>
+      <label><input id="layer-grid" type="checkbox" checked><span>Original grid boundaries<small>Same-cell buildings share modelled wind</small></span></label>
+      <label><input id="layer-points" type="checkbox" checked><span>All selected building points<small>232,804 original representatives · no sample</small></span></label>
+      <label><input id="layer-buildings" type="checkbox" checked><span>Original building footprints<small>Zoom 13+ · loaded for the visible window</small></span></label>
+      <label><input id="layer-boundary" type="checkbox" checked><span>Study boundary<small>geoBoundaries · land represented in 2016</small></span></label>
+      <label><input id="layer-basemap" type="checkbox" checked><span>Street basemap<small>OpenFreeMap / OpenStreetMap · online</small></span></label>
+    </div></details>
+    <section id="inspector" aria-labelledby="inspector-title"><div class="section-head"><h2 id="inspector-title">Inspect the source</h2><button class="quiet" id="clear-button" hidden>Clear</button></div><div id="inspector-body" class="secondary">Click a building point, footprint or native wind cell to inspect its original values.</div><button id="export-button" class="export-button" hidden>Export selected record ↓</button></section>
+    <div class="sidebar-foot"><button id="methods-button" class="text-button">Method &amp; sources ↗</button><a href="/downloads/summary.json" download="singapore-cyclone-summary.json">Download pilot summary ↓</a><a href="/downloads/singapore_building_exposure.parquet" download>Download all building results ↓</a><a href="https://github.com/jianzbit/indicator-cyclone-wind-exposure/tree/codex/singapore-map" target="_blank" rel="noopener">jianzbit private repository ↗</a><span>Research screening · scientific review pending</span></div>
+  </aside>
+  <div class="map-heading"><div class="eyebrow">SINGAPORE / TROPICAL CYCLONE</div><h2>Building wind exposure</h2><p>Original wind grid. Individual building locations.</p>
+    <div class="period-control"><span>Return period <button class="info" id="rp-info" aria-label="What does return period mean?">i</button></span><div id="period-buttons" role="group" aria-label="Return period in years"><button data-rp="50" aria-pressed="false">50</button><button data-rp="100" aria-pressed="false">100</button><button data-rp="250" aria-pressed="false">250</button><button data-rp="500" aria-pressed="false">500</button><button data-rp="1000" aria-pressed="true">1000<span> yr</span></button></div></div>
+    <div class="map-summary" id="compact-summary">Loading verified results…</div>
+  </div>
+  <div class="view-mode" role="group" aria-label="Map colour mode"><button data-mode="gust" aria-pressed="true">Wind gust</button><button data-mode="screen" aria-pressed="false">80 km/h screen</button></div>
+  <div class="map-legend" id="legend" aria-label="Map legend"></div>
+  <div id="load-status" role="status">Opening the verified pilot…</div>
+  <div id="footprint-status" role="status">Zoom in to inspect original building footprints.</div>
+  <footer class="map-footer"><span id="inventory-status">GAR15 · Overture 2026-10-21.0</span><span id="coordinates">—</span></footer>
+  <div id="toast" role="status" hidden></div>
+  <dialog id="methods-dialog"><div class="dialog-head"><div><span class="eyebrow">READING THIS MAP</span><h2>Method &amp; sources</h2></div><button id="close-methods">Close</button></div><div class="method-content">
+    <p><strong>What the wind value means.</strong> GAR15 supplies peak tropical cyclone <strong>3-second gusts at 10 m above the surface, in km/h</strong>. A 1000-year return-level gust has a modelled annual exceedance probability of 1/1000 (0.1%). It does not mean a cyclone arrives on a fixed schedule, or a building has that damage probability. Values divided by 3.6 are m/s gusts, with the same averaging period.</p>
+    <p><strong>Native source, building by building.</strong> This viewer reads the completed Singapore pilot, not a new model run. Each Overture footprint has its own point-on-surface representative assigned to the native GAR15 cell. Grid spacing is 0.2713213349°, about 30 km here. The wind field is never interpolated to building scale. Original source-cell indices and exact saved gusts remain inspectable. No country-level hazard class is used as a building input.</p>
+    <p><strong>Screening and missing data.</strong> The binary screening is &lt;80 km/h versus ≥80 km/h, separately at each supplied return period. This is an intensity screen informed by GFDRR cyclone methods, not the WSF seven classes, a Saffir–Simpson class, or a damage assessment. Original NoData, nonfinite, negative and outside-grid values remain unknown and are drawn grey with hatching. Valid numeric zero is retained separately. All 232,804 selected Singapore points have valid positive values; zero unknown here does not disable the missing-data rule.</p>
+    <p><strong>Scope of the inventory.</strong> Overture release 2026-10-21.0, type=building, selected by the original polygon representative lying in the frozen geoBoundaries 2016 Singapore land boundary. This is mapped stock, not a complete physical census. Full, unsimplified original footprints are loaded on demand; reported footprint areas are clipped to the study boundary. Later land reclamation and omitted outlying areas limit a present-day nationwide interpretation. Contextual wind cells beyond the boundary are model data, not additional counted Singapore buildings.</p>
+    <p><strong>Interpretation.</strong> All five supplied return periods put these building points below 80 km/h. That does not establish zero cyclone risk. Structural vulnerability, damage, loss, windborne debris, storm surge, rainfall and other wind phenomena are not estimated. Source encoding and overlay were audited; independent local meteorological accuracy has not been established.</p>
+    <p><strong>Coordinates &amp; verification.</strong> WGS84 / EPSG:4326 follows the original UNDRR GCS_WGS_1984 metadata. The source Surfer files embed no CRS. This local service verifies the saved assignment hash, frozen Overture logical input, all point coordinates and all five raw-grid gust joins before serving the map. No sampling is applied. When a visible footprint window exceeds 25,000 records, it asks you to zoom in rather than silently truncating.</p>
+    <p><strong>Sources &amp; terms.</strong> <a href="https://data.humdata.org/dataset/cyclone-wind-100-years-return-period" target="_blank" rel="noopener">HDX UNDRR GAR15</a> · <a href="https://risk.preventionweb.net/" target="_blank" rel="noopener">original UNDRR catalogue</a> · <a href="https://gfdrr.github.io/thinkhazardmethods/#tropical-cyclone-hazard-levels" target="_blank" rel="noopener">GFDRR cyclone methods</a> · <a href="https://docs.overturemaps.org/attribution/" target="_blank" rel="noopener">Overture attribution</a> · <a href="https://www.geoboundaries.org/" target="_blank" rel="noopener">geoBoundaries</a>. GAR15 noncommercial scientific-research attribution is retained; Overture and boundary ODbL attribution applies. This private local research artifact is pending review. Streets require an internet connection; frozen hazard, boundary and building data are local.</p>
+    <p class="hash-note">Audited building result SHA-256:<br><code>e190d7114068b0082c512eef05f05d93302b866c8a3a9c5a905b72e5ac3a9cd4</code></p>
+  </div></dialog>
+</main>
+</body>
+</html>

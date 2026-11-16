@@ -1,0 +1,72 @@
+{
+  "ready": true,
+  "assignment_sha256": "e190d7114068b0082c512eef05f05d93302b866c8a3a9c5a905b72e5ac3a9cd4",
+  "all_point_coordinates_match_original_geometry": true,
+  "all_5_native_gust_and_screening_joins_match": true,
+  "selected_original_footprints": 232804,
+  "no_sampling": true,
+  "country_class_transfer": false,
+  "point_features": 232804,
+  "native_display_cells": 20,
+  "native_cells_with_building_points": 5,
+  "points_transfer_gzip_bytes": 4263000,
+  "full_window_guard": {
+    "matched": 232804,
+    "limited": true,
+    "displayed": 0
+  },
+  "small_window": {
+    "matched": 93,
+    "displayed": 93,
+    "sampled": false
+  },
+  "first_saved_record_exact": true,
+  "checked_on_client_date": "2026-11-16",
+  "tests": {
+    "pytest_passed": 32,
+    "javascript_syntax": "passed"
+  },
+  "browser_checks": {
+    "five_return_period_ranges": [
+      "1.87–2.60",
+      "6.02–7.61",
+      "16.90–19.44",
+      "28.36–31.77",
+      "43.47–47.52"
+    ],
+    "colour_modes": [
+      "gust",
+      "80 km/h screen"
+    ],
+    "original_footprints_in_CBD_view": 3102,
+    "selected_building": {
+      "name": "Marina Square",
+      "id": "5c8036b2-9f42-4298-b9c8-8c3927bcff46",
+      "native_cell": "r216c1046",
+      "rp1000_gust_kmh_display": 43.96423
+    },
+    "method_dialog": "passed",
+    "basemap_toggle": "passed",
+    "presentation_mode": "passed",
+    "png_export": "downloaded and visually verified",
+    "console_errors_observed": 0
+  },
+  "source_sha256": {
+    "scripts/serve_singapore_map.py": "14824fa95d5ef25f2ceb73a3701bae431ccfcf984213d207b7ecf2f3bc574e11",
+    "web/singapore/app.js": "9c403bf113a5d9f9bce5c37315f8dbd6e89a9e7e7146498dd5ee6ddd6e3d01a4",
+    "web/singapore/styles.css": "30df47bcc5c727a73cd6fda045349069a0e306d9fe44b8b9c474d4d0f7e9173b",
+    "web/singapore/index.html": "00fc38bb52fe7453d8b574457feeabee27300668dc3a596f2f63d5552d35c6b6"
+  },
+  "vendor": {
+    "library": "MapLibre GL JS",
+    "version": "5.6.1",
+    "javascript_sha256": "b5a34e6930ff937dbbb9eec8892cffb80ba473cce88ae5ca8c4654432f5f0ebc",
+    "source": "https://unpkg.com/maplibre-gl@5.6.1/dist/maplibre-gl.js"
+  },
+  "screenshots_sha256": {
+    "results/map/singapore-cyclone-building.jpg": "e1de01f5cf110fce9b01d59e1a0453d6657c4ccb0818f728eb46db9cd0695aaa",
+    "results/map/singapore-cyclone-overview.jpg": "a3fb77b2e3c15b93d02e447c84f17ce1d7702a80542455f4ff8ec4e9302ac725"
+  },
+  "hosting": "Loopback-only local application; not publicly deployed; no AWS resources created",
+  "repository": "jianzbit/indicator-cyclone-wind-exposure, private; codex/singapore-map; no BIT shared changes"
+}
