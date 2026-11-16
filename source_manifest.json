@@ -57,5 +57,21 @@
   "run_provenance": "results/gar15/run_provenance.json",
   "forge_gar15_run_session_id": "43c60bde-afb1-48f3-aee8-ee119d2a824d",
   "gar15_run_code_commit": "c7b0bddbc867bee30241eac5287d0ef0e8b75bdf",
-  "derived_building_results_in_personal_private_repository": true
+  "derived_building_results_in_personal_private_repository": true,
+  "computation_scope": "Singapore completed; global AWS execution prepared but not yet launched",
+  "global_aws": {
+    "status": "prepared_pending_explicit_spending_limit",
+    "expected_source_features": 2533842612,
+    "expected_source_objects": 512,
+    "input_manifest": "config/global_overture_manifest.json",
+    "plan": "review/GLOBAL_AWS_PLAN.json",
+    "method_plan": "review/GLOBAL_AWS_PLAN.md",
+    "local_verification": "review/GLOBAL_LOCAL_VERIFICATION.json",
+    "paid_compute_launched": false,
+    "AWS_resources_created": false,
+    "requested_first_run_budget_usd": 30,
+    "account_tail": "6556",
+    "region": "us-west-2",
+    "scientific_validation": "not_established"
+  }
 }

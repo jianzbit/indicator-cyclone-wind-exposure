@@ -2,6 +2,10 @@
 
 Research candidate in the personal **private** repository [jianzbit/indicator-cyclone-wind-exposure](https://github.com/jianzbit/indicator-cyclone-wind-exposure). The Singapore pilot is **computed, pending scientific review**. No BIT shared repository has been created, populated or merged by this work.
 
+## Global AWS expansion — prepared, awaiting budget
+
+The global streaming worker, frozen512-object Overture manifest, original-GAR15 sampling/footprint kernel and bounded personal-AWS launch package are prepared.23 tests and full Singapore parity checks pass. **No global paid compute has launched.** The proposed first-run budget is US$30, with private retained S3 storage up to about US$17/month thereafter. See [the concrete launch/cost plan](review/GLOBAL_AWS_PLAN.md) and [local verification](review/GLOBAL_LOCAL_VERIFICATION.json). Singapore results below remain unchanged.
+
 ## Singapore GAR15 results
 
 **232,804 mapped Overture buildings have valid native-grid GAR15 gust values at all five supplied return periods. Unknown / NoData assignments: 0.** Each building was assigned using its own representative point, with exact footprint/cell area accounting separately. Country-level classes are not an input.

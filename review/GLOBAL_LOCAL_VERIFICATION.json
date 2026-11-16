@@ -1,0 +1,34 @@
+{
+  "scope": "Local retained-input parity and benchmark only; no global AWS execution",
+  "selected_buildings_checked": 232804,
+  "point_values_status_classes_coordinates_source_cells": "all5periods_match",
+  "boundary_clipped_footprint_statistics": "all5periods_match_with_declared_numeric_tolerance",
+  "engineering_source_control_gust_kmh": [
+    234.8711395263672,
+    272.3513488769531,
+    331.2348937988281,
+    384.1015625,
+    443.05194091796875
+  ],
+  "outside_native_latitude65_status": [
+    "outside_raster",
+    "outside_raster",
+    "outside_raster",
+    "outside_raster",
+    "outside_raster"
+  ],
+  "vectorized_kernel_seconds": 1.3524612080072984,
+  "local_partition_features": 284995,
+  "local_partition_seconds": 2.040884541987907,
+  "local_partition_output_bytes": 28028152,
+  "global_output_GiB_linear_scenario": 232.07961153938342,
+  "benchmark_limitation": "One regional extract and local hardware; global/cloud runtime, morphology and output distribution can differ.",
+  "code_sha256": {
+    "scripts/global_gar15.py": "09a3a9a95a7cc5d4eddfcdf55366215982b2a8669ccc2947e220b01ad2e3a530",
+    "scripts/run_gar15_partition.py": "bbe041a31eb34dc4d2f0d7e073c34f8a4862cc9c23208b3f9380ae90718bc2bd",
+    "scripts/verify_global_local.py": "01c7e3f48ba71c995fa73b40833c27cbd875a729ca235ca561d336b17575bc90"
+  },
+  "global_computation_complete": false,
+  "paid_AWS_compute_launched": false,
+  "country_class_input": false
+}

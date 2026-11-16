@@ -1,0 +1,115 @@
+{
+  "resources": [
+    {
+      "return_period": 50,
+      "url": "https://data.humdata.org/dataset/6366ac1f-6bed-42e9-b96e-22ef81008931/resource/a03e914f-6f41-4817-848f-4b11dbe44af8/download/viento-mundo-tr50-int1-g155.zip",
+      "resource_id": "a03e914f-6f41-4817-848f-4b11dbe44af8",
+      "zip_sha256": "b36b83973a8517eae8d7f92e58cf71acc25efbd56681e498d1b61efa62b9bbb0",
+      "member": "VIENTO_MUNDO_TR50_INT1.grd",
+      "member_sha256": "15db685184dfa82d9f0ce4340e805de9826f2773ae35cdd40ba7c4a2ac1e9a72",
+      "member_bytes": 2250648
+    },
+    {
+      "return_period": 100,
+      "url": "https://data.humdata.org/dataset/6366ac1f-6bed-42e9-b96e-22ef81008931/resource/202221dd-a79d-4ce5-93d7-f34f7514aeb2/download/viento-mundo-tr100-int1-g152.zip",
+      "resource_id": "202221dd-a79d-4ce5-93d7-f34f7514aeb2",
+      "zip_sha256": "0f8f70fc5a4136c66009c308f20b07fa9460ef754e01e13dbb3224b46f2880cc",
+      "member": "VIENTO_MUNDO_TR100_INT1.grd",
+      "member_sha256": "10582d9c05578a200248f785ddb426a175856dfc1fb5feb28035c30100619f3c",
+      "member_bytes": 2250648
+    },
+    {
+      "return_period": 250,
+      "url": "https://data.humdata.org/dataset/6366ac1f-6bed-42e9-b96e-22ef81008931/resource/a4dacb38-ef02-491b-b2ce-6589ee425a7c/download/viento-mundo-tr250-int1-g153.zip",
+      "resource_id": "a4dacb38-ef02-491b-b2ce-6589ee425a7c",
+      "zip_sha256": "9692882c5f162a6aa2459f4460a05d902b49f152850c9750eeaf213b2251c0c6",
+      "member": "VIENTO_MUNDO_TR250_INT1.grd",
+      "member_sha256": "54b1944080332cf77ffb5224423f0a7bcc15bf55ead34f49160e4d96115028be",
+      "member_bytes": 2250648
+    },
+    {
+      "return_period": 500,
+      "url": "https://data.humdata.org/dataset/6366ac1f-6bed-42e9-b96e-22ef81008931/resource/f5beebdc-8544-4acd-9b4f-57184cff24f8/download/viento-mundo-tr500-int1-g154.zip",
+      "resource_id": "f5beebdc-8544-4acd-9b4f-57184cff24f8",
+      "zip_sha256": "220a47441ca97ce0976f06a63f89a4edec172ac82ef262cc7e637daa52fef673",
+      "member": "VIENTO_MUNDO_TR500_INT1.grd",
+      "member_sha256": "7614de549729ec20d33fffcfb33cfc52efc463528d7af6e0a7c71265cd2b0e98",
+      "member_bytes": 2250648
+    },
+    {
+      "return_period": 1000,
+      "url": "https://data.humdata.org/dataset/6366ac1f-6bed-42e9-b96e-22ef81008931/resource/2d09f2cd-0fc8-420a-ac70-2450c2f251a0/download/viento-mundo-tr1000-int1-g151.zip",
+      "resource_id": "2d09f2cd-0fc8-420a-ac70-2450c2f251a0",
+      "zip_sha256": "d8077c6bb3ae8c56201ec830779e77a65768cf13e63ab240cd35790ef817d12a",
+      "member": "VIENTO_MUNDO_TR1000_INT1.grd",
+      "member_sha256": "183ee3cc4f7a0c6f5985d345adacfd8ec4d6c17cde57dcc7684d7565b9d5edcc",
+      "member_bytes": 2250648
+    }
+  ],
+  "return_periods": [
+    50,
+    100,
+    250,
+    500,
+    1000
+  ],
+  "working_crs": "EPSG:4326",
+  "crs_assignment": {
+    "embedded_in_source": false,
+    "axes": "X longitude degrees east, Y latitude degrees north; pyproj transformations use always_xy=True",
+    "source_crs_name": "GCS_WGS_1984",
+    "status": "Confirmed from original UNDRR publisher metadata, all five return-period layers",
+    "basis": [
+      "UNDRR original GAR download page Info panels explicitly declare GCS_WGS_1984 for RP50,100,250,500,1000 and give node bounds exactly matching the HDX headers",
+      "UNDRR and HDX RP50/RP100 unpacked GRD SHA-256 values are identical",
+      "GCS_WGS_1984 resolves to EPSG:4326 using pyproj"
+    ],
+    "evidence": "review/GAR15_ORIGINAL_CRS.json",
+    "native_grid_not_resampled": true,
+    "residual_limitation": "The Surfer file embeds no CRS; attach original publisher declaration without changing native nodes. Approximately30 km model support does not resolve individual-building wind."
+  },
+  "wind_units": "km/h",
+  "wind_definition": "GAR15 cyclone peak 3-second gust at 10 m over the surface (CIMNE-INGENIAR 2014a, PDF page42); km/h (GFDRR cyclone methods)",
+  "ms_conversion": "km/h divided by 3.6; averaging period remains gust",
+  "threshold_kmh": 80.0,
+  "classification": {
+    "below_threshold": "valid gust <80 km/h",
+    "at_or_above_threshold": "valid gust >=80 km/h",
+    "unknown": "masked, nonfinite, negative or outside raster",
+    "threshold_source": "https://gfdrr.github.io/thinkhazardmethods/#tropical-cyclone-hazard-levels",
+    "scope": "Binary per-return-period gust screening; not WSF intensity classes, Saffir-Simpson categories or damage probability.",
+    "frequency_classification": "Not used: ThinkHazard documentation has contradictory frequency bullets; its summary/table says50/100/1000 but later bullets say10/50/1000."
+  },
+  "source_urls": {
+    "hdx": "https://data.humdata.org/dataset/cyclone-wind-100-years-return-period",
+    "hdx_api": "https://data.humdata.org/api/3/action/package_show?id=cyclone-wind-100-years-return-period",
+    "surfer": "https://surferhelp.goldensoftware.com/topics/surfer_6_grid_file_format.htm",
+    "gdal": "https://gdal.org/en/stable/drivers/raster/gsbg.html",
+    "threshold": "https://gfdrr.github.io/thinkhazardmethods/",
+    "geographic_context": "https://human-settlement.emergency.copernicus.eu/documents/Atlas_2017.pdf",
+    "original_crs": "https://risk.preventionweb.net/",
+    "original_cyclone_method": "https://www.preventionweb.net/english/hyogo/gar/2015/en/bgdocs/CIMNE-INGENIAR,%202014a.pdf"
+  },
+  "licence": "HDX GAR15 terms: noncommercial scientific research with attribution. Private pilot only.",
+  "use_limit": "Broad building-stock screening at native ~30km support; no local planning, engineering, damage/loss or zero-risk claim.",
+  "source_header": {
+    "columns": 1327,
+    "rows": 424,
+    "node_xmin": -180.0,
+    "node_xmax": 179.77209007868316,
+    "node_ymin": -55.0,
+    "node_ymax": 59.768924663109345
+  },
+  "source_datum_confirmed": true,
+  "name": "Global mapped-building exposure to GAR15 cyclone gusts",
+  "version": "0.3-global-research",
+  "overture_release": "2026-10-21.0",
+  "input_manifest": "config/global_overture_manifest.json",
+  "batch_rows": 32768,
+  "max_cells_per_footprint": 64,
+  "global_id_uniqueness": "Upstream GERS identity contract; cross-object duplicate audit is reported separately, not assumed independently verified",
+  "invalid_geometry_rule": "Retain feature row; null gust/unknown for invalid or antimeridian-spanning geometry. Footprints spanning>64cells retain point values but area is unresolved/unknown.",
+  "administrative_class_input": false,
+  "country_boundary_clip": false,
+  "global_scope": "Every frozen type=building source feature. Full source footprints; no national classification or country boundary clipping. Outside GAR15 native bounds remains unknown."
+}
